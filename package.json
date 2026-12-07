@@ -1,0 +1,13 @@
+{
+  "name": "ncinc-cosmetics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NC INC. storefront: Cosmetics, Perfumes and Jewelry",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
