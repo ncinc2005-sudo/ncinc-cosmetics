@@ -46,7 +46,7 @@
     <header class="site-header">
       <div class="wrap bar">
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-        <a class="brand" href="/" aria-label="NC EMPIRE home"><img src="/images/logo.jpg" alt="NC EMPIRE" width="1080" height="178"><span class="brand-tag">More than just shopping</span></a>
+        <a class="brand" href="/" aria-label="NC COSMETICS home"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118"><span class="brand-tag">More than just shopping</span></a>
         <div class="tools">
           <button class="search-toggle" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
           <a href="/cart" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-label">Bag</span><span class="bag-count" id="bag-count">0</span></a>
@@ -62,7 +62,7 @@
     return `
     <footer class="site-footer">
       <div class="wrap foot-grid">
-        <div class="foot-brand"><img src="/images/logo.jpg" alt="NC EMPIRE" width="1080" height="178" loading="lazy"><p>Good things, thoughtfully gathered.</p></div>
+        <div class="foot-brand"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118" loading="lazy"><p>Good things, thoughtfully gathered.</p></div>
         <div><h4>Discover</h4><ul>${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}</ul></div>
         <div><h4>Here to help</h4><ul>
           <li><a href="/info/shopping-guide">Shopping guide</a></li>
@@ -70,7 +70,7 @@
           <li><a href="/info/privacy">Privacy</a></li>
           <li><a href="/info/cookies">Cookie settings</a></li></ul></div>
       </div>
-      <div class="wrap foot-base"><p>&copy; 2026 NC EMPIRE. All rights reserved.</p><p>A little of everything. Nothing ordinary.</p></div>
+      <div class="wrap foot-base"><p>&copy; 2026 NC COSMETICS. All rights reserved.</p><p>A little of everything. Nothing ordinary.</p></div>
     </footer>`;
   }
 
@@ -140,7 +140,7 @@
     let list = products.filter((p) => (!cat || p.category === cat.slug) && (!sub || p.sub === sub) && p.price >= min && p.price <= max &&
       (!term || (p.name + ' ' + p.description).toLowerCase().includes(term)));
     const title = term ? `Results for "${esc(q.get('q'))}"` : sub ? subName(cat, sub) : cat ? cat.name : 'Everything';
-    document.title = `${term ? 'Search' : title} | NC EMPIRE`;
+    document.title = `${term ? 'Search' : title} | NC COSMETICS`;
     const sort = q.get('sort');
     if (sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
     if (sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
@@ -165,7 +165,7 @@
     const p = products.find((x) => x.id === id);
     if (!p) return notFound();
     const cat = catBy(p.category);
-    document.title = `${p.name} | NC EMPIRE`;
+    document.title = `${p.name} | NC COSMETICS`;
     const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
     return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a></nav></div>
     <div class="wrap pdp">
@@ -182,7 +182,7 @@
   }
 
   function cart() {
-    document.title = 'Your bag | NC EMPIRE';
+    document.title = 'Your bag | NC COSMETICS';
     const bag = readBag();
     const rows = Object.entries(bag).map(([id, qty]) => ({ p: products.find((x) => x.id === id), qty })).filter((r) => r.p);
     if (!rows.length) return `<div class="wrap page-head"><h1>Your bag</h1></div><div class="wrap" style="padding-bottom:88px"><div class="empty"><h2>Your bag is empty</h2><p>Add something you love to get started.</p><a class="btn btn-solid" href="/shop">Start shopping</a></div></div>`;
@@ -208,11 +208,11 @@
   function info() {
     const d = INFO[location.pathname.split('/')[2]];
     if (!d) return notFound();
-    document.title = `${d[0]} | NC EMPIRE`;
+    document.title = `${d[0]} | NC COSMETICS`;
     return `<div class="wrap page-head narrow"><h1>${d[0]}</h1><p class="lede">${d[1]}</p><p><a class="btn btn-ghost" href="/shop">Back to shopping</a></p></div>`;
   }
   function notFound() {
-    document.title = 'Page not found | NC EMPIRE';
+    document.title = 'Page not found | NC COSMETICS';
     return `<div class="wrap page-head narrow"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try the shop instead.</p><p><a class="btn btn-solid" href="/shop">Go to the shop</a></p></div>`;
   }
 
