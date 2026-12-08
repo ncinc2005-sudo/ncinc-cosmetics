@@ -51,3 +51,15 @@ window.NC = {
     ['luna-jewelry-set', 'Luna Jewelry Set', 'jewelry', 'jewelry-sets', 68, 'Matching necklace and earrings in a gift box.'],
   ].map(([id, name, category, sub, price, description]) => ({ id, name, category, sub, price, description })),
 };
+
+// Photos for the featured items (files live in /images)
+(function () {
+  const cat = { cosmetics: '/images/cosmetics.jpg', perfumes: '/images/perfume.jpg', jewelry: '/images/hoops.jpg' };
+  window.NC.categories.forEach((c) => { c.image = cat[c.slug]; });
+  const prod = {
+    'velvet-matte-lipstick': '/images/cosmetics.jpg',
+    'no-04-eau-de-parfum': '/images/perfume.jpg',
+    'sculpted-hoop-earrings': '/images/hoops.jpg',
+  };
+  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; });
+})();
