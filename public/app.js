@@ -63,7 +63,7 @@
     <footer class="site-footer">
       <div class="wrap foot-grid">
         <div class="foot-brand"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118" loading="lazy"><p>Good things, thoughtfully gathered.</p></div>
-        <div><h4>Discover</h4><ul>${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}</ul></div>
+        <div><h4>Discover</h4><ul class="pairs">${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}<li><a href="/shop">All products</a></li></ul></div>
         <div><h4>Here to help</h4><ul>
           <li><a href="/info/shopping-guide">Shopping guide</a></li>
           <li><a href="/info/delivery-returns">Delivery &amp; returns</a></li>
