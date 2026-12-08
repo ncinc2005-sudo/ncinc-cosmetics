@@ -62,15 +62,15 @@
     return `
     <footer class="site-footer">
       <div class="wrap foot-grid">
-        <div class="foot-brand"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118" loading="lazy"><p>Good things, thoughtfully gathered.</p></div>
-        <div><h4>Discover</h4><ul class="pairs">${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}<li><a href="/shop">All products</a></li></ul></div>
-        <div><h4>Here to help</h4><ul>
+        <div class="foot-brand"><img src="/images/logo-nc-inc.png" alt="NC INC. logo" loading="lazy"><p>Quality has no compromise.</p></div>
+        <div><h4>Shop</h4><ul class="pairs">${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}<li><a href="/shop">All products</a></li></ul></div>
+        <div><h4>Help</h4><ul class="pairs">
           <li><a href="/info/shopping-guide">Shopping guide</a></li>
           <li><a href="/info/delivery-returns">Delivery &amp; returns</a></li>
           <li><a href="/info/privacy">Privacy</a></li>
           <li><a href="/info/cookies">Cookie settings</a></li></ul></div>
       </div>
-      <div class="wrap foot-base"><p>&copy; 2026 NC COSMETICS. All rights reserved.</p><p>A little of everything. Nothing ordinary.</p></div>
+      <div class="foot-base"><div class="wrap"><p>&copy; 2026 NC COSMETICS. All rights reserved.</p><p>Secure checkout</p></div></div>
     </footer>`;
   }
 
@@ -122,12 +122,7 @@
           <h3>${c.name}</h3><p>${c.tagline}</p>
         </a>`).join('')}</div>
     </div></section>
-
-    <section class="section tint"><div class="wrap trio">
-      <div><h3>Chosen with care</h3><p>Good design. Everyday delight.</p></div>
-      <div><h3>Something for everyone</h3><p>Many categories, one destination.</p></div>
-      <div><h3>Shop with confidence</h3><p>A simple, straightforward bag.</p></div>
-    </div></section>`;
+`;
   }
 
   function shop() {
