@@ -147,8 +147,6 @@
     return `<div class="wrap page-head shop-head">${crumbs}<h1>${title}</h1>${cat && !sub ? `<p class="lede">${cat.tagline}</p>` : ''}</div>
     <div class="wrap shop-layout">
       <div>
-        <div class="results-bar"><p>${list.length} ${list.length === 1 ? 'product' : 'products'}</p>
-          <label>Sort <select id="sort"><option value="">Featured</option><option value="low" ${sort === 'low' ? 'selected' : ''}>Price, low to high</option><option value="high" ${sort === 'high' ? 'selected' : ''}>Price, high to low</option></select></label></div>
         ${list.length ? grid(list) : `<div class="empty"><h2>Nothing matches yet</h2><p>Try a different search or price range, or <a href="${location.pathname}">clear the filters</a>.</p></div>`}
       </div>
     </div>`;
