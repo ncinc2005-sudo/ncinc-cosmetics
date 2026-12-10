@@ -83,9 +83,9 @@
     const c = catBy(p.category);
     return `<article class="card">
       <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p)}<span class="go">${ARROW}</span></a>
-      <p class="meta"><span class="cat">${c.name}</span><span class="amt">${money(p.price)}</span></p>
+      <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
-      <a class="btn btn-solid btn-block" href="/product/${p.id}">Discover more ${ARROW}</a>
+      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="Discover ${esc(p.name)}, ${p.price > 0 ? money(p.price) : 'price on request'}"><span class="lux-label">Discover ${ARROW}</span><span class="lux-rule" aria-hidden="true"></span><span class="lux-price ${p.price > 0 ? '' : 'lux-ask'}">${p.price > 0 ? money(p.price) : 'Enquire'}</span></a>
     </article>`;
   }
   const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
