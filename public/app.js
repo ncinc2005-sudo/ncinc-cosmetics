@@ -79,12 +79,53 @@
   }
 
   /* ---------- shared pieces ---------- */
+  function detail(p) {
+    const i = p.info; if (!i) return '';
+    const list = (arr) => `<ul class="tick">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    return `<div class="info-blocks">
+      <section><h3>What it does</h3><p>${esc(i.purpose)}</p>${list(i.benefits)}</section>
+      <section><h3>How to use</h3><p>${esc(i.use)}</p></section>
+      <section><h3>Ingredients</h3><p>${esc(i.ingredients)}</p></section>
+      <section><h3>Care and caution</h3><p>${esc(i.caution)}</p></section>
+    </div>`;
+  }
+  function gallery(p) {
+    const imgs = p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
+    if (!imgs.length) return `<div class="g-main">${media(p)}</div>`;
+    return `<div class="g-main"><img src="${imgs[0]}" alt="${esc(p.name)}" data-gmain></div>${imgs.length > 1 ? `<div class="g-thumbs">${imgs.map((s, k) => `<button type="button" class="g-thumb${k ? '' : ' on'}" data-gsrc="${s}" aria-label="Show picture ${k + 1} of ${imgs.length}"><img src="${s}" alt=""></button>`).join('')}</div>` : ''}`;
+  }
+  let qvReturn = null;
+  function closeQuick() {
+    const el = document.querySelector('.qv'); if (!el) return;
+    el.remove(); document.body.classList.remove('qv-open');
+    if (qvReturn && document.contains(qvReturn)) qvReturn.focus(); qvReturn = null;
+  }
+  function openQuick(p, trigger) {
+    closeQuick(); qvReturn = trigger || null;
+    const el = document.createElement('div'); el.className = 'qv';
+    const price = p.price > 0 ? `<p class="price big">${money(p.price)}</p>` : '';
+    el.innerHTML = `<div class="qv-backdrop" data-qvclose></div>
+      <div class="qv-box" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+        <button type="button" class="qv-close" data-qvclose aria-label="Close">&times;</button>
+        <div class="qv-gallery">${gallery(p)}</div>
+        <div class="qv-info">
+          <p class="meta"><span class="cat">${esc(catBy(p.category).name)}</span> <span class="size-chip">${esc(p.info.size)}</span></p>
+          <h2>${esc(p.name)}</h2>
+          ${price}
+          ${detail(p)}
+          <div class="qv-actions">${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid btn-lux" href="/info/shopping-guide"><span class="lux-label">Enquire now ${ARROW}</span></a>`}<a class="qv-full" href="/product/${p.id}">View full page</a></div>
+        </div>
+      </div>`;
+    document.body.appendChild(el); document.body.classList.add('qv-open');
+    el.querySelector('.qv-close').focus();
+  }
   function card(p) {
     const c = catBy(p.category);
     return `<article class="card">
       <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p)}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
+      ${p.info ? `<p class="blurb">${esc(p.info.purpose)}</p><p class="size">${esc(p.info.size)}</p>` : ''}
       <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span>${p.was ? `<s class="lux-was">${money(p.was)}</s>` : ''}<span class="lux-price">${money(p.price)}</span>` : ''}</a>
     </article>`;
   }
@@ -92,7 +133,7 @@
 
   /* ---------- pages ---------- */
   function home() {
-    const pick = ['gold-floral-necklace-set', 'dior-sauvage-eau-de-parfum', 'velvet-matte-lipstick'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
+    const pick = ['gold-floral-necklace-set', 'dior-sauvage-eau-de-parfum', 'vintage-body-lotion'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
       <div class="hero-img"><img src="/images/hero.jpg" alt="Perfumes, lipstick and gold jewelry on blush satin" width="1275" height="710"></div>
@@ -161,13 +202,15 @@
     const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
     return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a></nav></div>
     <div class="wrap pdp">
-      <div class="pdp-img">${media(p)}</div>
+      <div class="pdp-img">${p.info ? gallery(p) : media(p)}</div>
       <div class="pdp-info">
         <h1>${esc(p.name)}</h1>
         <p class="price big">${p.was ? `<s class="was">${money(p.was)}</s> ` : ''}${money(p.price)}${p.was ? ` <span class="save">Save ${money(p.was - p.price)}</span>` : ''}</p>
         <p>${esc(p.description)}</p>
+        ${p.info ? `<p class="size-chip">${esc(p.info.size)}</p>` : ''}
         ${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}
         <p id="added" class="muted" role="status"></p>
+        ${detail(p)}
       </div>
     </div>
     <section class="section"><div class="wrap"><div class="section-head"><h2>You may also like</h2></div>${grid(related)}</div></section>`;
@@ -215,6 +258,18 @@
   updateCount();
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-qvclose]')) { closeQuick(); return; }
+    const gt = e.target.closest('.g-thumb');
+    if (gt) {
+      const root = gt.closest('.qv-gallery, .pdp-img'), m = root && root.querySelector('[data-gmain]');
+      if (m) { m.src = gt.dataset.gsrc; root.querySelectorAll('.g-thumb').forEach((b) => b.classList.toggle('on', b === gt)); }
+      return;
+    }
+    const pa = e.target.closest('.card a[href^="/product/"]');
+    if (pa && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      const pp = products.find((x) => x.id === pa.getAttribute('href').split('/')[2]);
+      if (pp && pp.info) { e.preventDefault(); openQuick(pp, pa); return; }
+    }
     const t = e.target.closest('button');
     if (!t) return;
     if (t.classList.contains('add')) {
@@ -233,6 +288,17 @@
       const open = document.body.classList.toggle('search-open');
       t.setAttribute('aria-expanded', open);
       if (open) $('.search-row input').focus();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const q = document.querySelector('.qv'); if (!q) return;
+    if (e.key === 'Escape') { closeQuick(); return; }
+    if (e.key === 'Tab') {
+      const f = [...q.querySelectorAll('button, a[href]')].filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
   document.addEventListener('change', (e) => {
