@@ -43,12 +43,6 @@ window.NC = {
     ['silk-body-butter', 'Silk Body Butter', 'cosmetics', 'hair-body', 28, 'A rich, quick-absorbing butter for soft skin.'],
     ['everyday-brush-set', 'Everyday Brush Set', 'cosmetics', 'tools-brushes', 36, 'Five brushes covering face and eyes, with a storage pouch.'],
 
-    ['no-04-eau-de-parfum', 'No. 04 Eau de Parfum', 'perfumes', 'womens', 78, 'Soft florals over warm amber and musk.'],
-    ['harbour-eau-de-toilette', 'Harbour Eau de Toilette', 'perfumes', 'mens', 64, 'Fresh citrus and cedar for everyday wear.'],
-    ['common-ground-unisex', 'Common Ground', 'perfumes', 'unisex', 70, 'A calm blend of tea, vetiver and white woods.'],
-    ['midnight-oud-attar', 'Midnight Oud', 'perfumes', 'oud-arabian', 95, 'Deep oud with saffron and sweet resin.'],
-    ['discovery-perfume-set', 'Discovery Perfume Set', 'perfumes', 'perfume-gift-sets', 58, 'Four travel-size fragrances in a keepsake box.'],
-    ['peony-body-mist', 'Peony Body Mist', 'perfumes', 'body-mists', 26, 'A light, fresh mist for all-day softness.'],
 
 
 
@@ -196,6 +190,40 @@ window.NC = {
     ['white-bed-decor-rose', 'White Bed-Décor Rose', 'gifts', 'flowers', 1.5, 'Satin-finish rose petals for decorating the bed and room.'],
     ['gift-boxes-white-and-red', 'Gift Boxes, White & Red', 'gifts', 'gift-boxes', 4.2, 'Rigid gift boxes in white and red.'],
     ['clear-gift-boxes-with-handles', 'Clear Gift Boxes with Handles', 'gifts', 'gift-boxes', 2.5, 'Clear display gift boxes with carry handles.'],
+    ['chanel-mini-perfume-collection-gift-set', 'Chanel Mini Perfume Collection Gift Set', 'perfumes', 'perfume-gift-sets', 50, 'A boxed collection of twelve miniature fragrances, ready to gift.'],
+    ['four-bottle-luxury-perfume-gift-set', 'Four-Bottle Luxury Perfume Gift Set', 'perfumes', 'perfume-gift-sets', 50, 'Four fragrance bottles in a red presentation box.'],
+    ['hugo-boss-boss-eau-de-toilette', 'Hugo Boss Boss Eau de Toilette', 'perfumes', 'mens', 50, 'A clean, crisp fragrance for everyday wear.'],
+    ['valentino-donna-eau-de-parfum', 'Valentino Donna Eau de Parfum', 'perfumes', 'womens', 50, 'A refined floral fragrance in a signature pink box.'],
+    ['burberry-her-elixir-de-parfum', 'Burberry Her Elixir de Parfum', 'perfumes', 'womens', 50, 'A rich, fruity and floral elixir.'],
+    ['nishane-hundred-silent-ways-extrait-de-parfum', 'Nishane Hundred Silent Ways Extrait de Parfum', 'perfumes', 'unisex', 50, 'A concentrated extrait with a soft, enveloping trail.'],
+    ['tom-ford-oud-wood-eau-de-parfum', 'Tom Ford Oud Wood Eau de Parfum', 'perfumes', 'unisex', 50, 'Smoky oud wood with warm, woody depth.'],
+    ['narciso-rodriguez-for-him-eau-de-parfum', 'Narciso Rodriguez For Him Eau de Parfum', 'perfumes', 'mens', 50, 'A smooth, musky fragrance for men.'],
+    ['ysl-libre-vanille-couture', 'Yves Saint Laurent Libre Vanille Couture', 'perfumes', 'womens', 50, 'Warm vanilla over lavender and orange blossom.'],
+    ['ysl-y-eau-de-parfum', 'Yves Saint Laurent Y Eau de Parfum', 'perfumes', 'mens', 50, 'A fresh, woody fragrance with a modern edge.'],
+    ['giorgio-armani-si-eau-de-parfum', 'Giorgio Armani Si Eau de Parfum', 'perfumes', 'womens', 50, 'A elegant, sweet and woody classic.'],
+    ['dior-jadore-eau-de-parfum', "Dior J'adore Eau de Parfum", 'perfumes', 'womens', 50, 'A luminous bouquet of white florals.'],
+    ['givenchy-linterdit', "Givenchy L'Interdit", 'perfumes', 'womens', 50, 'A bold white floral with a dark, woody base.'],
+    ['hugo-boss-bottled-eau-de-toilette', 'Hugo Boss Bottled Eau de Toilette', 'perfumes', 'mens', 50, 'A classic woody fragrance with apple and cedar.'],
+    ['gucci-guilty-pour-homme-eau-de-toilette', 'Gucci Guilty Pour Homme Eau de Toilette', 'perfumes', 'mens', 50, 'A spicy, aromatic fragrance for men.'],
+    ['terre-dhermes-eau-tres-fraiche', "Terre d'Hermès Eau Très Fraîche", 'perfumes', 'mens', 50, 'A fresh, citrusy and mineral take on a woody classic.'],
+    ['chanel-chance-eau-tendre-eau-de-toilette', 'Chanel Chance Eau Tendre Eau de Toilette', 'perfumes', 'womens', 50, 'A soft, fruity and floral fragrance.'],
+    ['chanel-chance-eau-de-parfum', 'Chanel Chance Eau de Parfum', 'perfumes', 'womens', 50, 'A fresh, floral signature scent.'],
+    ['ysl-libre-eau-de-parfum', 'Yves Saint Laurent Libre Eau de Parfum', 'perfumes', 'womens', 50, 'Lavender and orange blossom with a warm vanilla finish.'],
+    ['chanel-coco-mademoiselle-eau-de-parfum', 'Chanel Coco Mademoiselle Eau de Parfum', 'perfumes', 'womens', 50, 'A fresh, sensual oriental fragrance.'],
+    ['bleu-de-chanel', 'Bleu de Chanel', 'perfumes', 'mens', 50, 'A woody aromatic fragrance for men.'],
+    ['prada-paradigme-eau-de-parfum', 'Prada Paradigme Eau de Parfum', 'perfumes', 'mens', 50, 'A modern, woody aromatic fragrance.'],
+    ['kayali-vanilla-28-eau-de-parfum', 'Kayali Vanilla 28 Eau de Parfum', 'perfumes', 'womens', 50, 'A rich, gourmand vanilla fragrance.'],
+    ['giorgio-armani-acqua-di-gio-pour-homme', 'Giorgio Armani Acqua di Giò Pour Homme', 'perfumes', 'mens', 50, 'A fresh, aquatic fragrance for men.'],
+    ['victorias-secret-bombshell-eau-de-parfum', "Victoria's Secret Bombshell Eau de Parfum", 'perfumes', 'womens', 50, 'A fruity, floral fragrance.'],
+    ['parfums-de-marly-delina-exclusif', 'Parfums de Marly Delina Exclusif', 'perfumes', 'womens', 50, 'A luxurious rose and vanilla fragrance.'],
+    ['dior-sauvage-eau-de-parfum', 'Dior Sauvage Eau de Parfum', 'perfumes', 'mens', 50, 'A fresh, spicy and woody fragrance.'],
+    ['montblanc-signature-eau-de-parfum', 'Montblanc Signature Eau de Parfum', 'perfumes', 'womens', 50, 'A soft, floral and musky fragrance.'],
+    ['prada-paradoxe-intense', 'Prada Paradoxe Intense', 'perfumes', 'womens', 50, 'An intense, floral and amber fragrance.'],
+    ['jean-paul-gaultier-scandal-absolu', 'Jean Paul Gaultier Scandal Absolu', 'perfumes', 'womens', 50, 'A sweet, honeyed and woody fragrance.'],
+    ['creed-aventus', 'Creed Aventus', 'perfumes', 'mens', 50, 'A fruity, smoky and woody fragrance.'],
+    ['amouage-eau-de-parfum-gift-box', 'Amouage Eau de Parfum Gift Box', 'perfumes', 'womens', 50, 'A luxury fragrance in a presentation box.'],
+    ['luxury-perfume-gift-box', 'Luxury Perfume Gift Box', 'perfumes', 'perfume-gift-sets', 50, 'A fragrance in a gold-patterned gift box.'],
+    ['dior-hypnotic-poison-eau-de-parfum', 'Dior Hypnotic Poison Eau de Parfum', 'perfumes', 'womens', 50, 'A sweet, almond and vanilla fragrance.'],
     ['black-crystal-necklace-bangle-earring-set', 'Black Crystal Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
     ['cream-satin-crystal-necklace-bracelet-ring-set', 'Cream Satin Crystal Necklace Bracelet Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
     ['emerald-green-crystal-necklace-and-earring-set', 'Emerald Green Crystal Necklace And Earring Set', 'jewelry', 'jewelry-sets', 4, 'A matching jewelry set, ready to gift or wear.'],
@@ -233,7 +261,6 @@ window.NC = {
   window.NC.categories.forEach((c) => { c.image = cat[c.slug]; });
   const prod = {
     'velvet-matte-lipstick': '/images/cosmetics.jpg',
-    'no-04-eau-de-parfum': '/images/perfume.jpg',
   };
-  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
+  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = 80; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
 })();

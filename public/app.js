@@ -85,14 +85,14 @@
       <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p)}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
-      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span><span class="lux-price">${money(p.price)}</span>` : ''}</a>
+      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span>${p.was ? `<s class="lux-was">${money(p.was)}</s>` : ''}<span class="lux-price">${money(p.price)}</span>` : ''}</a>
     </article>`;
   }
   const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
 
   /* ---------- pages ---------- */
   function home() {
-    const pick = ['gold-floral-necklace-set', 'no-04-eau-de-parfum', 'velvet-matte-lipstick'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
+    const pick = ['gold-floral-necklace-set', 'dior-sauvage-eau-de-parfum', 'velvet-matte-lipstick'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
       <div class="hero-img"><img src="/images/hero.jpg" alt="Perfumes, lipstick and gold jewelry on blush satin" width="1275" height="710"></div>
@@ -164,7 +164,7 @@
       <div class="pdp-img">${media(p)}</div>
       <div class="pdp-info">
         <h1>${esc(p.name)}</h1>
-        <p class="price big">${money(p.price)}</p>
+        <p class="price big">${p.was ? `<s class="was">${money(p.was)}</s> ` : ''}${money(p.price)}${p.was ? ` <span class="save">Save ${money(p.was - p.price)}</span>` : ''}</p>
         <p>${esc(p.description)}</p>
         ${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}
         <p id="added" class="muted" role="status"></p>

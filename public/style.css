@@ -231,3 +231,8 @@ p{margin:0 0 1em}
 .shop-head .lede{font-size:.88rem;color:var(--muted);margin:0 auto}
 .shop-layout .grid{margin-top:20px}
 .shop-layout .results-bar select{padding:.3em .6em;font-size:.9rem}
+
+.btn-lux .lux-was{font:500 .85rem var(--sans);text-decoration:line-through;opacity:.7;margin-right:.45em;letter-spacing:.02em;text-transform:none}
+.price .was{color:var(--muted);font-size:.7em;font-weight:400}
+.price .save{display:inline-block;margin-left:.5em;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8f2434;border:1px solid #8f2434;padding:.25em .6em;vertical-align:middle}
+.btn-lux .lux-label{white-space:nowrap}.btn-lux .lux-was{white-space:nowrap}
