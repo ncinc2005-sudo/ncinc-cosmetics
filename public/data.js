@@ -262,5 +262,5 @@ window.NC = {
   const prod = {
     'velvet-matte-lipstick': '/images/cosmetics.jpg',
   };
-  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = 80; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
+  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = 130; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
 })();
