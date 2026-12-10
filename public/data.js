@@ -22,6 +22,13 @@ window.NC = {
         ['rings', 'Rings'], ['anklets', 'Anklets'], ['jewelry-sets', 'Jewelry Sets'],
       ],
     },
+    {
+      slug: 'gifts', name: 'Gifts', tagline: 'Something to be remembered by',
+      subs: [
+        ['for-her', 'For Her'], ['for-him', 'For Him'], ['gift-sets', 'Gift Sets'],
+        ['under-50', 'Under $50'], ['luxury-gifts', 'Luxury Gifts'], ['gift-cards', 'Gift Cards'],
+      ],
+    },
   ],
   // [id, name, category, subcategory, price, description]
   products: [
@@ -49,12 +56,19 @@ window.NC = {
     ['stacking-ring-trio', 'Stacking Ring Trio', 'jewelry', 'rings', 32, 'Three slim rings made to be worn together.'],
     ['seaside-anklet', 'Seaside Anklet', 'jewelry', 'anklets', 21, 'A delicate adjustable anklet with tiny shell charms.'],
     ['luna-jewelry-set', 'Luna Jewelry Set', 'jewelry', 'jewelry-sets', 68, 'Matching necklace and earrings in a gift box.'],
+
+    ['blush-glow-gift-set', 'Blush & Glow Gift Set', 'gifts', 'for-her', 54, 'A lip tint, blush duo and body butter in a keepsake box.'],
+    ['signature-cologne-set', 'Signature Cologne Set', 'gifts', 'for-him', 62, 'A fresh cologne with matching body wash, gift boxed.'],
+    ['pamper-gift-set', 'Pamper Gift Set', 'gifts', 'gift-sets', 46, 'A little ritual of skincare favourites, ready to give.'],
+    ['mini-treasures-box', 'Mini Treasures Box', 'gifts', 'under-50', 29, 'Three travel-size favourites wrapped and ready.'],
+    ['golden-hour-luxury-box', 'Golden Hour Luxury Box', 'gifts', 'luxury-gifts', 120, 'Perfume, a gold-tone necklace and a silk pouch in a premium box.'],
+    ['nc-gift-card', 'NC Gift Card', 'gifts', 'gift-cards', 50, 'Let them choose their own favourites.'],
   ].map(([id, name, category, sub, price, description]) => ({ id, name, category, sub, price, description })),
 };
 
 // Photos for the featured items (files live in /images)
 (function () {
-  const cat = { cosmetics: '/images/cosmetics.jpg', perfumes: '/images/perfume.jpg', jewelry: '/images/hoops.jpg' };
+  const cat = { cosmetics: '/images/cosmetics.jpg', perfumes: '/images/perfume.jpg', jewelry: '/images/hoops.jpg', gifts: '/images/gifts.svg' };
   window.NC.categories.forEach((c) => { c.image = cat[c.slug]; });
   const prod = {
     'velvet-matte-lipstick': '/images/cosmetics.jpg',

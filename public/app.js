@@ -17,7 +17,7 @@
   function updateCount() { const el = $('#bag-count'); if (el) el.textContent = bagCount(); }
 
   /* ---------- product images ---------- */
-  const TINTS = { cosmetics: ['#F0E2E4', '#E8D3D8'], perfumes: ['#EDE3E8', '#E2D2DB'], jewelry: ['#F1E8DC', '#E8DAC6'] };
+  const TINTS = { cosmetics: ['#F0E2E4', '#E8D3D8'], perfumes: ['#EDE3E8', '#E2D2DB'], jewelry: ['#F1E8DC', '#E8DAC6'], gifts: ['#F2E4E2', '#EAD6D2'] };
   function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
   function placeholder(p) {
     const t = TINTS[p.category], bg = t[hash(p.id) % t.length];
@@ -25,6 +25,7 @@
     let shape;
     if (p.category === 'cosmetics') shape = `<rect x="86" y="120" width="48" height="90" rx="3" fill="${ink}"/><rect x="92" y="78" width="36" height="46" rx="3" fill="${b}"/><path d="M96 78 L124 78 L118 40 Q110 30 102 40 Z" fill="${a}"/>`;
     else if (p.category === 'perfumes') shape = `<rect x="104" y="50" width="32" height="22" rx="2" fill="${ink}"/><rect x="72" y="72" width="96" height="140" rx="4" fill="${b}" opacity=".85"/><rect x="88" y="104" width="64" height="44" fill="#fff" opacity=".8"/>`;
+    else if (p.category === 'gifts') shape = `<rect x="64" y="112" width="112" height="100" rx="4" fill="${a}"/><rect x="56" y="92" width="128" height="28" rx="4" fill="${b}"/><rect x="110" y="92" width="20" height="120" fill="#fff" opacity=".85"/><path d="M120 92 C96 60 70 70 90 88 Z M120 92 C144 60 170 70 150 88 Z" fill="${b}"/>`;
     else shape = `<circle cx="120" cy="140" r="52" fill="none" stroke="${b}" stroke-width="12"/><circle cx="120" cy="84" r="14" fill="${a}"/>`;
     return `<svg viewBox="0 0 240 240" role="img" aria-label="${esc(p.name)}" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" fill="${bg}"/><ellipse cx="120" cy="222" rx="70" ry="7" fill="${ink}" opacity=".08"/>${shape}</svg>`;
   }
@@ -55,7 +56,7 @@
           <a href="/cart" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-label">Bag</span><span class="bag-count" id="bag-count">0</span></a>
         </div>
       </div>
-      <div class="search-row"><div class="wrap"><form action="/shop" role="search"><input type="search" name="q" placeholder="Search cosmetics, perfumes and jewelry" aria-label="Search products"><button class="btn btn-solid" type="submit">Search</button></form></div></div>
+      <div class="search-row"><div class="wrap"><form action="/shop" role="search"><input type="search" name="q" placeholder="Search cosmetics, perfumes, jewelry and gifts" aria-label="Search products"><button class="btn btn-solid" type="submit">Search</button></form></div></div>
       <nav id="nav" class="nav" aria-label="Main">
         <ul class="wrap">${items}<li class="all"><a href="/shop">Explore everything ${ARROW}</a></li></ul>
       </nav>
@@ -98,7 +99,7 @@
       <div class="hero-copy">
         <p class="kicker">More than just shopping</p>
         <h1>Good things,<br>all in one place.</h1>
-        <p>Explore cosmetics, perfumes and jewelry.</p>
+        <p>Explore cosmetics, perfumes, jewelry and gifts.</p>
         <p>Find something for every day and everyone.</p>
         <a class="btn btn-solid" href="/shop">Shop the collection</a>
       </div>
