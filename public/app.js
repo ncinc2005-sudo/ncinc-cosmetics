@@ -31,6 +31,7 @@
   const media = (p) => (p.image ? `<img src="${p.image}" alt="${esc(p.name)}" loading="lazy">` : placeholder(p));
 
   /* ---------- header & footer ---------- */
+  const FLAGS = ["ae", "ca", "dk", "gb", "in", "kr", "no", "pt", "tr", "at", "cl", "eg", "gr", "it", "ma", "pe", "ru", "us", "bd", "co", "et", "id", "jo", "my", "pk", "se", "za", "br", "de", "fr", "il", "ke", "nl", "pr", "th", "ar", "ch", "do", "gh", "iq", "lb", "nz", "qa", "ua", "au", "cn", "es", "ht", "jm", "mx", "ph", "sa", "vn", "be", "cu", "fi", "ie", "jp", "ng", "pl", "sg"];
   function header() {
     const items = categories.map((c) => `
       <li class="has-menu">
@@ -42,6 +43,7 @@
       </li>`).join('');
     return `
     <a class="skip" href="#main">Skip to content</a>
+    <div class="flag-ticker" aria-hidden="true"><div class="flag-track">${[0, 1].map(() => `<div class="flag-set">${FLAGS.map((f) => `<img src="/images/flags/${f}.png" alt="" width="40" height="30" loading="lazy">`).join('')}</div>`).join('')}</div></div>
     <div class="announce"><a href="/shop">New arrivals. Shop now</a></div>
     <header class="site-header">
       <div class="wrap bar">
