@@ -36,8 +36,6 @@ p{margin:0 0 1em}
 
 /* header */
 .announce{position:relative;overflow:hidden;background:var(--ink);text-align:center;font-size:.85rem;height:44px;display:flex;align-items:center;justify-content:center}
-.announce a{position:relative;z-index:2;display:inline-block;color:#fff;padding:6px 22px;text-decoration:none;font-weight:600;letter-spacing:.04em;background:var(--ink);box-shadow:0 0 22px 20px var(--ink)}
-.announce a:hover{text-decoration:underline}
 .flag-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;width:max-content;animation:flagSlide 110s linear infinite;will-change:transform}
 .flag-set{display:flex;align-items:center;gap:26px;padding-right:26px}
 .flag-set img{height:26px;width:auto;flex:none}

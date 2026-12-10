@@ -45,7 +45,6 @@
     <a class="skip" href="#main">Skip to content</a>
     <div class="announce">
       <div class="flag-track" aria-hidden="true">${[0, 1].map(() => `<div class="flag-set">${FLAGS.map((f) => `<img src="/images/flags/${f}.png" alt="" width="40" height="30" loading="lazy">`).join('')}</div>`).join('')}</div>
-      <a href="/shop">New arrivals. Shop now</a>
     </div>
     <header class="site-header">
       <div class="wrap bar">
