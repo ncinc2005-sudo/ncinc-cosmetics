@@ -221,13 +221,13 @@ window.NC = {
     ['burberry-her-elixir-de-parfum', 'Burberry Her Elixir de Parfum', 'perfumes', 'womens', 42, 'A rich, fruity and floral elixir.'],
     ['nishane-hundred-silent-ways-extrait-de-parfum', 'Nishane Hundred Silent Ways Extrait de Parfum', 'perfumes', 'unisex', 35, 'A concentrated extrait with a soft, enveloping trail.'],
     ['tom-ford-oud-wood-eau-de-parfum', 'Tom Ford Oud Wood Eau de Parfum', 'perfumes', 'unisex', 40, 'Smoky oud wood with warm, woody depth.'],
-    ['narciso-rodriguez-for-him-eau-de-parfum', 'Narciso Rodriguez For Him Eau de Parfum', 'perfumes', 'mens', 37, 'A smooth, musky fragrance for men.'],
+    ['narciso-rodriguez-for-her-eau-de-parfum', 'Narciso Rodriguez For Her Eau de Parfum', 'perfumes', 'womens', 37, 'A soft, sensual musky floral fragrance for women.'],
     ['ysl-libre-vanille-couture', 'Yves Saint Laurent Libre Vanille Couture', 'perfumes', 'womens', 41, 'Warm vanilla over lavender and orange blossom.'],
     ['ysl-y-eau-de-parfum', 'Yves Saint Laurent Y Eau de Parfum', 'perfumes', 'mens', 44, 'A fresh, woody fragrance with a modern edge.'],
     ['giorgio-armani-si-eau-de-parfum', 'Giorgio Armani Si Eau de Parfum', 'perfumes', 'womens', 44, 'A elegant, sweet and woody classic.'],
     ['dior-jadore-eau-de-parfum', "Dior J'adore Eau de Parfum", 'perfumes', 'womens', 46, 'A luminous bouquet of white florals.'],
     ['givenchy-linterdit', "Givenchy L'Interdit", 'perfumes', 'womens', 38, 'A bold white floral with a dark, woody base.'],
-    ['hugo-boss-bottled-eau-de-toilette', 'Hugo Boss Bottled Eau de Toilette', 'perfumes', 'mens', 41, 'A classic woody fragrance with apple and cedar.'],
+    ['hugo-boss-bottled-eau-de-toilette', 'Hugo Boss Bottled Absolu', 'perfumes', 'mens', 41, 'An intense, deep woody fragrance for men.'],
     ['gucci-guilty-pour-homme-eau-de-toilette', 'Gucci Guilty Pour Homme Eau de Toilette', 'perfumes', 'mens', 41, 'A spicy, aromatic fragrance for men.'],
     ['terre-dhermes-eau-tres-fraiche', "Terre d'Hermès Eau de Toilette", 'perfumes', 'mens', 39, 'A fresh, citrusy and mineral take on a woody classic.'],
     ['chanel-chance-eau-tendre-eau-de-toilette', 'Chanel Chance Eau Tendre Eau de Toilette', 'perfumes', 'womens', 39, 'A soft, fruity and floral fragrance.'],
@@ -284,7 +284,7 @@ window.NC = {
   window.NC.categories.forEach((c) => { c.image = cat[c.slug]; });
   const prod = {
       };
-  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.info) { p.images = Array.from({ length: p.info.imgs }, (_, k) => '/images/cosmetics/' + p.id + (k ? '-' + (k + 1) : '') + '.jpg'); p.image = p.images[0]; } else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = ({ 'dior-sauvage-eau-de-parfum': 274.99, 'giorgio-armani-si-eau-de-parfum': 199.99, 'burberry-her-elixir-de-parfum': 213.99, 'hugo-boss-boss-eau-de-toilette': 43.99, 'valentino-donna-eau-de-parfum': 229.99, 'dior-jadore-eau-de-parfum': 259.99, 'ysl-libre-eau-de-parfum': 184.99 })[p.id]; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
+  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.info) { p.images = Array.from({ length: p.info.imgs }, (_, k) => '/images/cosmetics/' + p.id + (k ? '-' + (k + 1) : '') + '.jpg'); p.image = p.images[0]; } else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = ({ 'dior-sauvage-eau-de-parfum': 274.99, 'giorgio-armani-si-eau-de-parfum': 199.99, 'burberry-her-elixir-de-parfum': 213.99, 'hugo-boss-boss-eau-de-toilette': 43.99, 'valentino-donna-eau-de-parfum': 229.99, 'dior-jadore-eau-de-parfum': 259.99, 'ysl-libre-eau-de-parfum': 184.99, 'creed-aventus': 315, 'bleu-de-chanel': 120, 'giorgio-armani-acqua-di-gio-pour-homme': 62.10 })[p.id]; p.wasMarket = ['creed-aventus','bleu-de-chanel','giorgio-armani-acqua-di-gio-pour-homme'].indexOf(p.id) > -1; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
 })();
 ;(function () { const used = new Set(window.NC.products.map((p) => p.category + '/' + p.sub)); window.NC.categories.forEach((c) => { c.subs = c.subs.filter((s) => used.has(c.slug + '/' + s[0])); }); })();
 ;(function () { const best = ['dior-sauvage-eau-de-parfum', 'bleu-de-chanel', 'ysl-libre-eau-de-parfum', 'dior-jadore-eau-de-parfum', 'chanel-coco-mademoiselle-eau-de-parfum', 'giorgio-armani-acqua-di-gio-pour-homme', 'creed-aventus']; window.NC.products.forEach((p) => { if (best.includes(p.id)) p.best = true; }); })();
