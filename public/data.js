@@ -229,7 +229,7 @@ window.NC = {
     ['givenchy-linterdit', "Givenchy L'Interdit", 'perfumes', 'womens', 50, 'A bold white floral with a dark, woody base.'],
     ['hugo-boss-bottled-eau-de-toilette', 'Hugo Boss Bottled Eau de Toilette', 'perfumes', 'mens', 50, 'A classic woody fragrance with apple and cedar.'],
     ['gucci-guilty-pour-homme-eau-de-toilette', 'Gucci Guilty Pour Homme Eau de Toilette', 'perfumes', 'mens', 50, 'A spicy, aromatic fragrance for men.'],
-    ['terre-dhermes-eau-tres-fraiche', "Terre d'Hermès Eau Très Fraîche", 'perfumes', 'mens', 50, 'A fresh, citrusy and mineral take on a woody classic.'],
+    ['terre-dhermes-eau-tres-fraiche', "Terre d'Hermès Eau de Toilette", 'perfumes', 'mens', 50, 'A fresh, citrusy and mineral take on a woody classic.'],
     ['chanel-chance-eau-tendre-eau-de-toilette', 'Chanel Chance Eau Tendre Eau de Toilette', 'perfumes', 'womens', 50, 'A soft, fruity and floral fragrance.'],
     ['chanel-chance-eau-de-parfum', 'Chanel Chance Eau de Parfum', 'perfumes', 'womens', 50, 'A fresh, floral signature scent.'],
     ['ysl-libre-eau-de-parfum', 'Yves Saint Laurent Libre Eau de Parfum', 'perfumes', 'womens', 50, 'Lavender and orange blossom with a warm vanilla finish.'],
