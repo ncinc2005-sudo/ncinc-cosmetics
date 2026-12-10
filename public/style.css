@@ -225,9 +225,9 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.btn-lux,.btn-lux::before{transition:none}.btn-lux:hover{transform:none}}
 
 /* compact shop heading */
-.shop-head{padding:22px 0 14px;text-align:center}
-.shop-head .crumbs{font-size:.8rem;margin-bottom:6px}
-.shop-head h1{font-size:clamp(1.9rem,3.2vw,2.5rem);line-height:1.1;margin:0 0 4px}
-.shop-head .lede{font-size:.98rem;color:var(--muted);margin:0 auto}
+.shop-head{padding:10px 0 6px;text-align:center}
+.shop-head .crumbs{font-size:.75rem;margin-bottom:2px}
+.shop-head h1{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.1;margin:0 0 2px}
+.shop-head .lede{font-size:.88rem;color:var(--muted);margin:0 auto}
 .shop-layout .results-bar{margin:0 0 20px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.9rem}
 .shop-layout .results-bar select{padding:.3em .6em;font-size:.9rem}
