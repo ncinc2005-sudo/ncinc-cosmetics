@@ -43,8 +43,10 @@
       </li>`).join('');
     return `
     <a class="skip" href="#main">Skip to content</a>
-    <div class="flag-ticker" aria-hidden="true"><div class="flag-track">${[0, 1].map(() => `<div class="flag-set">${FLAGS.map((f) => `<img src="/images/flags/${f}.png" alt="" width="40" height="30" loading="lazy">`).join('')}</div>`).join('')}</div></div>
-    <div class="announce"><a href="/shop">New arrivals. Shop now</a></div>
+    <div class="announce">
+      <div class="flag-track" aria-hidden="true">${[0, 1].map(() => `<div class="flag-set">${FLAGS.map((f) => `<img src="/images/flags/${f}.png" alt="" width="40" height="30" loading="lazy">`).join('')}</div>`).join('')}</div>
+      <a href="/shop">New arrivals. Shop now</a>
+    </div>
     <header class="site-header">
       <div class="wrap bar">
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
