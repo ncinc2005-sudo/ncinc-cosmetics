@@ -50,6 +50,7 @@
     <header class="site-header">
       <div class="wrap bar">
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+        <a class="brand-mark" href="/" aria-label="NC INC. home"><img src="/images/logo-nc.png" alt="NC INC. logo" width="760" height="657"></a>
         <a class="brand" href="/" aria-label="NC COSMETICS home"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118"><span class="brand-tag">More than just shopping</span></a>
         <div class="tools">
           <button class="search-toggle" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
