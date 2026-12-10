@@ -288,3 +288,14 @@ window.NC = {
 })();
 ;(function () { const used = new Set(window.NC.products.map((p) => p.category + '/' + p.sub)); window.NC.categories.forEach((c) => { c.subs = c.subs.filter((s) => used.has(c.slug + '/' + s[0])); }); })();
 ;(function () { const best = ['dior-sauvage-eau-de-parfum', 'bleu-de-chanel', 'ysl-libre-eau-de-parfum', 'dior-jadore-eau-de-parfum', 'chanel-coco-mademoiselle-eau-de-parfum', 'giorgio-armani-acqua-di-gio-pour-homme', 'creed-aventus']; window.NC.products.forEach((p) => { if (best.includes(p.id)) p.best = true; }); })();
+
+/* ---- Payment setup: fill these in. Leave a number empty and customers are told the number is sent to them on WhatsApp. ---- */
+window.NC.pay = {
+  whatsapp: '', // business WhatsApp in international format, digits only, e.g. '17205551234'
+  methods: [
+    { id: 'zaad', label: 'Zaad (Telesom)', where: 'Somaliland', number: '', holder: '' },
+    { id: 'edahab', label: 'eDahab (Somtel)', where: 'Somaliland', number: '', holder: '' },
+    { id: 'telebirr', label: 'Telebirr', where: 'Ethiopia', number: '', holder: '' },
+    { id: 'bank', label: 'Bank transfer / other', where: 'Any', number: '', holder: '' }
+  ]
+};

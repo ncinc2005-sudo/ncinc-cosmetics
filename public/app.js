@@ -219,12 +219,46 @@
     <section class="section"><div class="wrap"><div class="section-head"><h2>You may also like</h2></div>${grid(related)}</div></section>`;
   }
 
+  const PAY = () => (window.NC && window.NC.pay) || { whatsapp: '', methods: [] };
+  function orderForm(rows, total) {
+    const pm = PAY().methods;
+    return `<div class="wrap page-head"><h1>Place your order</h1></div>
+    <div class="wrap bag-layout"><form class="orderform" id="orderform" novalidate>
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Phone / WhatsApp number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+252 … or +251 …"></label>
+      <label>Country<select name="country"><option>Somaliland</option><option>Ethiopia</option><option>Other</option></select></label>
+      <label>City and delivery address<textarea name="addr" rows="3" required></textarea></label>
+      <fieldset><legend>How will you pay?</legend>${pm.map((m, i) => `<label class="radio"><input type="radio" name="pay" value="${m.id}" ${i ? '' : 'checked'}> ${esc(m.label)} <span class="muted">· ${esc(m.where)}</span></label>`).join('')}</fieldset>
+      <label>Notes (optional)<textarea name="note" rows="2"></textarea></label>
+      <p class="orderr" id="orderr" role="alert"></p>
+      <button class="btn btn-solid" type="submit">Submit order</button>
+    </form>
+    <aside class="summary"><h2>Your order</h2>${rows.map((r) => `<p class="sum-row"><span>${r.qty} × ${esc(r.p.name)}</span><strong>${money(r.p.price * r.qty)}</strong></p>`).join('')}
+      <p class="sum-row"><span>Subtotal</span><strong>${money(total)}</strong></p>
+      <p class="muted" style="margin-top:12px">Delivery cost is confirmed with you on WhatsApp before you pay.</p></aside></div>`;
+  }
+  function orderDone(o) {
+    const m = PAY().methods.find((x) => x.id === o.pay) || {};
+    const wa = PAY().whatsapp;
+    const link = wa ? 'https://wa.me/' + wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(o.text) : '';
+    return `<div class="wrap page-head"><h1>Order received</h1></div><div class="wrap" style="padding-bottom:88px;max-width:640px">
+      <p>Thank you, ${esc(o.name)}. Your order <strong>${esc(o.ref)}</strong> total is <strong>${money(o.total)}</strong>.</p>
+      <h2 style="margin-top:24px">To pay: ${esc(m.label || '')}</h2>
+      ${m.number ? `<p>Send <strong>${money(o.total)}</strong> to <strong>${esc(m.number)}</strong>${m.holder ? ' (' + esc(m.holder) + ')' : ''}. Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : `<p>We will send you the ${esc(m.label || 'payment')} number on WhatsApp. Please send your order below so we can reply.</p>`}
+      <p>After you pay, send the screenshot or transaction ID on WhatsApp. We ship once the payment is confirmed.</p>
+      ${link ? `<p><a class="btn btn-solid" href="${link}" target="_blank" rel="noopener">Send order on WhatsApp</a></p>` : ''}
+      <p><button class="btn" type="button" data-copyorder>Copy order details</button></p>
+      <pre class="ordertext">${esc(o.text)}</pre></div>`;
+  }
+  let LASTORDER = null;
   function cart() {
     document.title = 'Your bag | NC COSMETICS';
+    if (LASTORDER) { const o = LASTORDER; return orderDone(o); }
     const bag = readBag();
     const rows = Object.entries(bag).map(([id, qty]) => ({ p: products.find((x) => x.id === id), qty })).filter((r) => r.p);
     if (!rows.length) return `<div class="wrap page-head"><h1>Your bag</h1></div><div class="wrap" style="padding-bottom:88px"><div class="empty"><h2>Your bag is empty</h2><p>Add something you love to get started.</p><a class="btn btn-solid" href="/shop">Start shopping</a></div></div>`;
     const total = rows.reduce((a, r) => a + r.p.price * r.qty, 0);
+    if (/[?&]order=1/.test(location.search)) return orderForm(rows, total);
     return `<div class="wrap page-head"><h1>Your bag</h1></div>
     <div class="wrap bag-layout">
       <ul class="lines">${rows.map((r) => `<li><div class="line-img">${media(r.p)}</div>
@@ -232,8 +266,8 @@
         <div class="qty"><button data-dec="${r.p.id}" aria-label="Decrease quantity of ${esc(r.p.name)}">&minus;</button><span>${r.qty}</span><button data-inc="${r.p.id}" aria-label="Increase quantity of ${esc(r.p.name)}">+</button></div>
         <p class="line-total">${money(r.p.price * r.qty)}</p><button class="remove" data-rm="${r.p.id}">Remove</button></li>`).join('')}</ul>
       <aside class="summary"><h2>Summary</h2><p class="sum-row"><span>Subtotal</span><strong>${money(total)}</strong></p>
-        <button class="btn btn-solid" disabled>Checkout coming soon</button>
-        <p class="muted" style="margin-top:14px">Online checkout isn't switched on yet. Your bag is saved on this device.</p></aside>
+        <a class="btn btn-solid" href="/cart?order=1" data-order>Place order</a>
+        <p class="muted" style="margin-top:14px">Pay by mobile money (Zaad, eDahab, Telebirr) or bank transfer. We confirm your order on WhatsApp.</p></aside>
     </div>`;
   }
 
@@ -260,7 +294,28 @@
   document.body.innerHTML = header() + `<main id="main">${(views[page] || notFound)()}</main>` + footer();
   updateCount();
 
+  document.addEventListener('submit', (e) => {
+    if (e.target.id !== 'orderform') return;
+    e.preventDefault();
+    const f = new FormData(e.target), g = (k) => String(f.get(k) || '').trim();
+    const err = $('#orderr');
+    if (!g('name') || !g('phone') || !g('addr')) { err.textContent = 'Please fill in your name, phone number and address.'; return; }
+    const bag = readBag();
+    const rows = Object.entries(bag).map(([id, qty]) => ({ p: products.find((x) => x.id === id), qty })).filter((r) => r.p);
+    if (!rows.length) return;
+    const total = rows.reduce((a, r) => a + r.p.price * r.qty, 0);
+    const m = PAY().methods.find((x) => x.id === g('pay')) || {};
+    const ref = 'NC' + String(Date.now()).slice(-6);
+    const text = ['NC COSMETICS order ' + ref, ...rows.map((r) => r.qty + ' x ' + r.p.name + ' - ' + money(r.p.price * r.qty)), 'Subtotal: ' + money(total),
+      'Name: ' + g('name'), 'Phone: ' + g('phone'), 'Country: ' + g('country'), 'Address: ' + g('addr'), 'Payment: ' + (m.label || ''), g('note') ? 'Notes: ' + g('note') : ''].filter(Boolean).join('\n');
+    LASTORDER = { name: g('name'), ref, total, pay: g('pay'), text };
+    writeBag({}); history.replaceState(null, '', '/cart'); $('#main').innerHTML = cart(); window.scrollTo(0, 0);
+  });
   document.addEventListener('click', (e) => {
+    const co = e.target.closest('[data-copyorder]');
+    if (co && LASTORDER) { try { navigator.clipboard.writeText(LASTORDER.text); co.textContent = 'Copied'; } catch { co.textContent = 'Select the text below to copy'; } return; }
+    const oa = e.target.closest('a[data-order]');
+    if (oa) { e.preventDefault(); history.pushState(null, '', '/cart?order=1'); $('#main').innerHTML = cart(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-qvclose]')) { closeQuick(); return; }
     const gt = e.target.closest('.g-thumb');
     if (gt) {

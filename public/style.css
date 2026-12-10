@@ -308,3 +308,11 @@ body.qv-open{overflow:hidden}
 .card .btn-lux .lux-special{font-size:.54rem;letter-spacing:.06em}
 .badge-best{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 9px;border-radius:99px;font:700 .68rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#4a0f1a;background:linear-gradient(100deg,#c9a24d 0%,#f6e3a8 45%,#d9b45c 75%,#b8935a 100%);border:1px solid #fff3cf;box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);pointer-events:none}
 .pdp-img .badge-best{top:16px;left:16px;font-size:.78rem;padding:7px 14px 7px 11px}
+
+.orderform{display:grid;gap:14px;max-width:560px}
+.orderform label{display:grid;gap:6px;font-size:.9rem}
+.orderform input:not([type=radio]),.orderform select,.orderform textarea{font:inherit;padding:11px 12px;border:1px solid #cfc7c0;border-radius:6px;width:100%;background:#fff}
+.orderform fieldset{border:1px solid #cfc7c0;border-radius:6px;padding:10px 14px;display:grid;gap:8px}
+.orderform .radio{display:flex;gap:8px;align-items:center}
+.orderr{color:#a01c2c;min-height:1.2em;margin:0}
+.ordertext{white-space:pre-wrap;background:#f6f1ec;padding:14px;border-radius:6px;font-size:.85rem;margin-top:16px}
