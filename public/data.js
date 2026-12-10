@@ -59,9 +59,6 @@ window.NC = {
 
 
     ['assorted-curling-ribbon-spools', 'Assorted Curling Ribbon Spools', 'gifts', 'ribbons-fillers', 6.5, 'Finishing touches for gifts, bouquets and balloon arrangements.'],
-    ['assorted-foil-balloon-packs', 'Assorted Foil Balloon Packs', 'gifts', 'balloons-banners', 6.5, 'Balloons, banners and décor to make the room feel like a celebration.'],
-    ['assorted-latex-balloon-packs-2', 'Assorted Latex Balloon Packs', 'gifts', 'balloons-banners', 5, 'Balloons, banners and décor to make the room feel like a celebration.'],
-    ['assorted-latex-balloon-packs', 'Assorted Latex Balloon Packs', 'gifts', 'balloons-banners', 5, 'Balloons, banners and décor to make the room feel like a celebration.'],
     ['baby-boss-themed-foil-balloon-bouquet-5pc', 'Baby Boss Themed Foil Balloon Bouquet 5pc', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
     ['balloon-glue-dots-pack', 'Balloon Glue Dots Pack', 'gifts', 'ribbons-fillers', 1.2, 'Finishing touches for gifts, bouquets and balloon arrangements.'],
     ['black-glitter-happy-birthday-letter-banner', 'Black Glitter Happy Birthday Letter Banner', 'gifts', 'balloons-banners', 3, 'Balloons, banners and décor to make the room feel like a celebration.'],
@@ -175,7 +172,6 @@ window.NC = {
     ['silver-number-2-foil-balloon', 'Silver Number 2 Foil Balloon', 'gifts', 'balloons-banners', 1.5, 'Balloons, banners and décor to make the room feel like a celebration.'],
     ['silver-welcome-home-foil-balloon-banner', 'Silver Welcome Home Foil Balloon Banner', 'gifts', 'balloons-banners', 2.5, 'Balloons, banners and décor to make the room feel like a celebration.'],
     ['soccer-foil-balloon-bouquet-5pc', 'Soccer Foil Balloon Bouquet 5pc', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
-    ['taupe-white-butterfly-gift-wrap', 'Taupe White Butterfly Gift Wrap', 'gifts', 'gift-wrap', 3, 'Gift wrap sheets for presents of every size.'],
     ['teal-purple-rose-marble-gift-wrap-trio', 'Teal Purple Rose Marble Gift Wrap Trio', 'gifts', 'gift-wrap', 3, 'Gift wrap sheets for presents of every size.'],
     ['toddler-themed-happy-birthday-banner', 'Toddler Themed Happy Birthday Banner', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
     ['unicorn-foil-balloon-bouquet-5pc', 'Unicorn Foil Balloon Bouquet 5pc', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
@@ -183,7 +179,6 @@ window.NC = {
     ['web-hero-themed-happy-birthday-banner-2', 'Web Hero Themed Happy Birthday Banner', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
     ['web-hero-themed-happy-birthday-banner', 'Web Hero Themed Happy Birthday Banner', 'gifts', 'themed-party', 3, 'Themed party décor for birthdays and special days.'],
     ['white-baby-breath-bouquet', 'White Baby Breath Bouquet', 'gifts', 'flowers', 5, 'Lifelike flowers for gifting and display.'],
-    ['white-baby-breath-bunch', 'White Baby Breath Bunch', 'gifts', 'flowers', 5, 'Lifelike flowers for gifting and display.'],
     ['white-baby-breath-flower-stems', 'White Baby Breath Flower Stems', 'gifts', 'flowers', 5, 'Lifelike flowers for gifting and display.'],
     ['white-black-logo-style-gift-wrap', 'White Black Logo Style Gift Wrap', 'gifts', 'gift-wrap', 3, 'Gift wrap sheets for presents of every size.'],
     ['white-color-smoke-canisters', 'White Color Smoke Canisters', 'gifts', 'party-accessories', 0, 'Little extras that complete the celebration.'],
