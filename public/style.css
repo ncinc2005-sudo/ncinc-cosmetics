@@ -98,6 +98,7 @@ p{margin:0 0 1em}
 .center{text-align:center}
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 24px}
+.shop-layout .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .card{display:flex;flex-direction:column;text-align:center}
 .card-img{position:relative;display:block;background:var(--panel);padding:12%}
 .card-img img,.card-img svg{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
@@ -133,7 +134,7 @@ p{margin:0 0 1em}
 .page-head.narrow{max-width:720px;padding:80px 0}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:14px}
 .crumbs a{text-decoration:none;color:var(--red)}
-.shop-layout{display:grid;grid-template-columns:230px 1fr;gap:44px;padding-bottom:88px}
+.shop-layout{display:block;padding-bottom:88px}
 .side-title{font:700 .8rem var(--sans);letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px}
 .side,.side ul{list-style:none;margin:0 0 28px;padding:0}
 .side ul{margin:6px 0 8px 14px;border-left:1px solid var(--line);padding-left:12px}

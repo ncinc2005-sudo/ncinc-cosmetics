@@ -144,13 +144,8 @@
     if (sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
     if (sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
     const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a>${cat ? ` / <a href="/category/${cat.slug}">${cat.name}</a>` : ''}${sub ? ` / ${subName(cat, sub)}` : ''}</nav>`;
-    const side = categories.map((c) => `<li><a ${cat && c.slug === cat.slug && !sub ? 'aria-current="page"' : ''} href="/category/${c.slug}">${c.name}</a>${cat && c.slug === cat.slug ? `<ul>${c.subs.map((s) => `<li><a ${sub === s[0] ? 'aria-current="page"' : ''} href="/category/${c.slug}/${s[0]}">${s[1]}</a></li>`).join('')}</ul>` : ''}</li>`).join('');
     return `<div class="wrap page-head">${crumbs}<h1>${title}</h1>${cat && !sub ? `<p class="lede">${cat.tagline}</p>` : ''}</div>
     <div class="wrap shop-layout">
-      <aside><h2 class="side-title">Categories</h2><ul class="side"><li><a ${!cat ? 'aria-current="page"' : ''} href="/shop">All products</a></li>${side}</ul>
-        <h2 class="side-title">Price</h2><div class="chips stack">
-          <a href="?max=25">Under $25</a><a href="?min=25&max=50">$25 to $50</a><a href="?min=50&max=100">$50 to $100</a><a href="?min=100">$100 and up</a><a href="${location.pathname}">Clear</a></div>
-      </aside>
       <div>
         <div class="results-bar"><p>${list.length} ${list.length === 1 ? 'product' : 'products'}</p>
           <label>Sort <select id="sort"><option value="">Featured</option><option value="low" ${sort === 'low' ? 'selected' : ''}>Price, low to high</option><option value="high" ${sort === 'high' ? 'selected' : ''}>Price, high to low</option></select></label></div>
