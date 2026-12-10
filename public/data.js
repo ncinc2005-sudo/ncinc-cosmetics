@@ -50,13 +50,6 @@ window.NC = {
     ['discovery-perfume-set', 'Discovery Perfume Set', 'perfumes', 'perfume-gift-sets', 58, 'Four travel-size fragrances in a keepsake box.'],
     ['peony-body-mist', 'Peony Body Mist', 'perfumes', 'body-mists', 26, 'A light, fresh mist for all-day softness.'],
 
-    ['sculpted-hoop-earrings', 'Sculpted Hoop Earrings', 'jewelry', 'earrings', 38, 'Lightweight gold-tone hoops with a sculpted shape.'],
-    ['pearl-drop-earrings', 'Pearl Drop Earrings', 'jewelry', 'earrings', 29, 'Freshwater-look pearls on a delicate drop.'],
-    ['fine-link-necklace', 'Fine Link Necklace', 'jewelry', 'necklaces', 45, 'A fine chain that layers easily or stands alone.'],
-    ['everyday-charm-bracelet', 'Everyday Charm Bracelet', 'jewelry', 'bracelets', 34, 'An adjustable bracelet with three small charms.'],
-    ['stacking-ring-trio', 'Stacking Ring Trio', 'jewelry', 'rings', 32, 'Three slim rings made to be worn together.'],
-    ['seaside-anklet', 'Seaside Anklet', 'jewelry', 'anklets', 21, 'A delicate adjustable anklet with tiny shell charms.'],
-    ['luna-jewelry-set', 'Luna Jewelry Set', 'jewelry', 'jewelry-sets', 68, 'Matching necklace and earrings in a gift box.'],
 
 
     ['assorted-curling-ribbon-spools', 'Assorted Curling Ribbon Spools', 'gifts', 'ribbons-fillers', 6.5, 'Finishing touches for gifts, bouquets and balloon arrangements.'],
@@ -203,17 +196,44 @@ window.NC = {
     ['white-bed-decor-rose', 'White Bed-Décor Rose', 'gifts', 'flowers', 1.5, 'Satin-finish rose petals for decorating the bed and room.'],
     ['gift-boxes-white-and-red', 'Gift Boxes, White & Red', 'gifts', 'gift-boxes', 4.2, 'Rigid gift boxes in white and red.'],
     ['clear-gift-boxes-with-handles', 'Clear Gift Boxes with Handles', 'gifts', 'gift-boxes', 2.5, 'Clear display gift boxes with carry handles.'],
+    ['black-crystal-necklace-bangle-earring-set', 'Black Crystal Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['cream-satin-crystal-necklace-bracelet-ring-set', 'Cream Satin Crystal Necklace Bracelet Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['emerald-green-crystal-necklace-and-earring-set', 'Emerald Green Crystal Necklace And Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['emerald-green-crystal-necklace-bangle-earring-set', 'Emerald Green Crystal Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-and-crystal-bangle-collection', 'Gold And Crystal Bangle Collection', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-bow-bangle-bracelet-collection', 'Gold Bow Bangle Bracelet Collection', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-clover-necklace-stud-and-bangle-set', 'Gold Clover Necklace Stud And Bangle Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-coin-collar-necklace-set', 'Gold Coin Collar Necklace Set', 'jewelry', 'necklaces', 0, 'A statement necklace in a rich gold finish.'],
+    ['gold-crystal-bangle-and-earring-set', 'Gold Crystal Bangle And Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-crystal-medallion-necklace-set', 'Gold Crystal Medallion Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-crystal-necklace-bangle-earring-set', 'Gold Crystal Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-diamond-pendant-necklace-set', 'Gold Diamond Pendant Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-diamond-weave-cuff-bangles-and-rings', 'Gold Diamond Weave Cuff Bangles And Rings', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-filigree-necklace-set', 'Gold Filigree Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-floral-necklace-set', 'Gold Floral Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-flower-necklace-set', 'Gold Flower Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-hand-chain-bracelet-and-ring', 'Gold Hand Chain Bracelet And Ring', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-layered-v-necklace-set', 'Gold Layered V Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-long-filigree-necklace-set', 'Gold Long Filigree Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-ring-pendant-necklace-set', 'Gold Ring Pendant Necklace Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-tassel-necklace-earring-and-bracelet-set', 'Gold Tassel Necklace Earring And Bracelet Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['rose-gold-carved-bangle-stack', 'Rose Gold Carved Bangle Stack', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['rose-gold-crystal-bangle-bracelets', 'Rose Gold Crystal Bangle Bracelets', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['rose-gold-patterned-bangle-stack', 'Rose Gold Patterned Bangle Stack', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['rose-pink-crystal-slider-bracelet-set', 'Rose Pink Crystal Slider Bracelet Set', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['ruby-red-gold-necklace-bangle-earring-set', 'Ruby Red Gold Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['silver-crystal-round-necklace-bangle-earring-set', 'Silver Crystal Round Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['silver-teardrop-crystal-necklace-and-bangle-set', 'Silver Teardrop Crystal Necklace And Bangle Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
   ].map(([id, name, category, sub, price, description]) => ({ id, name, category, sub, price, description })),
 };
 
 // Photos for the featured items (files live in /images)
 (function () {
-  const cat = { cosmetics: '/images/cosmetics.jpg', perfumes: '/images/perfume.jpg', jewelry: '/images/hoops.jpg', gifts: '/images/gifts/gold-welcome-home-foil-balloon-banner.jpg' };
+  const cat = { cosmetics: '/images/cosmetics.jpg', perfumes: '/images/perfume.jpg', jewelry: '/images/jewelry/gold-floral-necklace-set.jpg', gifts: '/images/gifts/gold-welcome-home-foil-balloon-banner.jpg' };
   window.NC.categories.forEach((c) => { c.image = cat[c.slug]; });
   const prod = {
     'velvet-matte-lipstick': '/images/cosmetics.jpg',
     'no-04-eau-de-parfum': '/images/perfume.jpg',
-    'sculpted-hoop-earrings': '/images/hoops.jpg',
   };
-  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; });
+  window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
 })();

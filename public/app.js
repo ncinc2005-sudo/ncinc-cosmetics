@@ -92,7 +92,7 @@
 
   /* ---------- pages ---------- */
   function home() {
-    const pick = ['sculpted-hoop-earrings', 'no-04-eau-de-parfum', 'velvet-matte-lipstick'].map((id) => products.find((p) => p.id === id));
+    const pick = ['gold-floral-necklace-set', 'no-04-eau-de-parfum', 'velvet-matte-lipstick'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
       <div class="hero-img"><img src="/images/hero.jpg" alt="Perfumes, lipstick and gold jewelry on blush satin" width="1275" height="710"></div>
