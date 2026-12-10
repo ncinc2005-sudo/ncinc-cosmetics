@@ -305,4 +305,4 @@ body.qv-open{overflow:hidden}
 @media (max-width:420px){.card .btn-lux .lux-special{letter-spacing:.08em;font-size:.6rem}}
 .card .btn-lux:has(.lux-special){gap:6px;padding-left:.5em;padding-right:.5em;letter-spacing:.06em}
 .card .btn-lux:has(.lux-special) .lux-rule{display:none}
-.card .btn-lux .lux-special{font-size:.56rem;letter-spacing:.08em}
+.card .btn-lux .lux-special{font-size:.54rem;letter-spacing:.06em}
