@@ -85,7 +85,7 @@
       <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p)}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
-      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="Discover ${esc(p.name)}, ${p.price > 0 ? money(p.price) : 'price on request'}"><span class="lux-label">Discover ${ARROW}</span><span class="lux-rule" aria-hidden="true"></span><span class="lux-price ${p.price > 0 ? '' : 'lux-ask'}">${p.price > 0 ? money(p.price) : 'Enquire'}</span></a>
+      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span><span class="lux-price">${money(p.price)}</span>` : ''}</a>
     </article>`;
   }
   const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;

@@ -214,12 +214,12 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* luxurious price button on product cards */
-.btn-lux{position:relative;overflow:hidden;gap:18px;padding:1.05em 1.2em;background:linear-gradient(180deg,#26211f 0%,#0f0d0d 100%);border:1px solid #b8924a;color:#f4e9d2;letter-spacing:.14em;font-size:.82rem;box-shadow:inset 0 0 0 1px rgba(232,205,150,.22),0 6px 16px -8px rgba(0,0,0,.55);transition:box-shadow .35s,transform .35s,border-color .35s}
+.btn-lux{position:relative;overflow:hidden;gap:18px;padding:1.05em 1.2em;background:linear-gradient(180deg,#8f2434 0%,#5c1320 100%);border:1px solid #c9a24d;color:#fff3e0;letter-spacing:.14em;font-size:.82rem;box-shadow:inset 0 0 0 1px rgba(240,215,160,.28),0 6px 16px -8px rgba(92,19,32,.7);transition:box-shadow .35s,transform .35s,border-color .35s}
 .btn-lux .lux-label{display:inline-flex;align-items:center;gap:10px;font-weight:600}
 .btn-lux .lux-rule{width:1px;height:1.3em;background:linear-gradient(180deg,transparent,#d8b56a,transparent)}
 .btn-lux .lux-price{font:600 1.18rem/1 var(--serif);letter-spacing:.04em;text-transform:none;background:linear-gradient(100deg,#e9cf92 0%,#fff3cf 40%,#c9a24d 70%,#f1d9a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .btn-lux .lux-price.lux-ask{font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .btn-lux::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.38),transparent);transform:skewX(-20deg);transition:left .8s ease}
-.btn-lux:hover,.btn-lux:focus-visible{background:linear-gradient(180deg,#2d2623 0%,#120f0f 100%);border-color:#e3c37e;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(240,215,160,.5),0 12px 26px -10px rgba(120,80,20,.6)}
+.btn-lux:hover,.btn-lux:focus-visible{background:linear-gradient(180deg,#a02a3d 0%,#6b1626 100%);border-color:#e8c97f;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(240,215,160,.55),0 12px 26px -10px rgba(125,29,44,.75)}
 .btn-lux:hover::before,.btn-lux:focus-visible::before{left:130%}
 @media (prefers-reduced-motion:reduce){.btn-lux,.btn-lux::before{transition:none}.btn-lux:hover{transform:none}}
