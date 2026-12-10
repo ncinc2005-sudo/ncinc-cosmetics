@@ -1,7 +1,7 @@
 (function () {
   const { categories, products } = window.NC;
   const $ = (s, r = document) => r.querySelector(s);
-  const money = (n) => '$' + Number(n).toFixed(2);
+  const money = (n) => (Number(n) > 0 ? '$' + Number(n).toFixed(2) : 'Price on request');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const catBy = (slug) => categories.find((c) => c.slug === slug);
   const subName = (cat, sub) => (cat.subs.find((s) => s[0] === sub) || [])[1];
@@ -136,7 +136,7 @@
     if (parts[0] === 'category') { cat = catBy(parts[1]); sub = parts[2] || null; if (!cat) return notFound(); }
     const min = parseFloat(q.get('min')) || 0, max = parseFloat(q.get('max')) || Infinity;
     const term = (q.get('q') || '').trim().toLowerCase();
-    let list = products.filter((p) => (!cat || p.category === cat.slug) && (!sub || p.sub === sub) && p.price >= min && p.price <= max &&
+    let list = products.filter((p) => (!cat || p.category === cat.slug) && (!sub || p.sub === sub) && (p.price > 0 ? (p.price >= min && p.price <= max) : (min === 0 && max === Infinity)) &&
       (!term || (p.name + ' ' + p.description).toLowerCase().includes(term)));
     const title = term ? `Results for "${esc(q.get('q'))}"` : sub ? subName(cat, sub) : cat ? cat.name : 'Everything';
     document.title = `${term ? 'Search' : title} | NC COSMETICS`;
@@ -173,7 +173,7 @@
         <h1>${esc(p.name)}</h1>
         <p class="price big">${money(p.price)}</p>
         <p>${esc(p.description)}</p>
-        <button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>
+        ${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}
         <p id="added" class="muted" role="status"></p>
       </div>
     </div>
