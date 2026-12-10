@@ -125,7 +125,7 @@
   function card(p) {
     const c = catBy(p.category);
     return `<article class="card">
-      <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${media(p)}<span class="go">${ARROW}</span></a>
+      <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${media(p)}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
       ${p.info ? `<p class="blurb">${esc(p.info.purpose)}</p><p class="size">${esc(p.info.size)}</p>` : ''}
@@ -205,7 +205,7 @@
     const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
     return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a></nav></div>
     <div class="wrap pdp">
-      <div class="pdp-img">${p.info ? gallery(p) : media(p)}</div>
+      <div class="pdp-img">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${p.info ? gallery(p) : media(p)}</div>
       <div class="pdp-info">
         <h1>${esc(p.name)}</h1>
         <p class="price big">${p.was ? `<s class="was">${money(p.was)}</s> ` : ''}${money(p.price)}${p.was ? ` <span class="save">${p.category === 'perfumes' ? 'Coupon applied: ' + Math.round((1 - p.price / p.was) * 100) + '% off · ' : ''}Save ${money(p.was - p.price)}</span>` : ''}${!p.was && p.category === 'perfumes' ? ' <span class="save">Clearance price</span>' : ''}</p>
