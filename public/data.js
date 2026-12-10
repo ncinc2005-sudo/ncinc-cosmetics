@@ -287,3 +287,4 @@ window.NC = {
       };
   window.NC.products.forEach((p) => { if (prod[p.id]) p.image = prod[p.id]; else if (p.info) { p.images = Array.from({ length: p.info.imgs }, (_, k) => '/images/cosmetics/' + p.id + (k ? '-' + (k + 1) : '') + '.jpg'); p.image = p.images[0]; } else if (p.category === 'perfumes') { p.image = '/images/perfumes/' + p.id + '.jpg'; p.was = 130; } else if (p.category === 'gifts') p.image = '/images/gifts/' + p.id + '.jpg'; else if (p.category === 'jewelry') p.image = '/images/jewelry/' + p.id + '.jpg'; });
 })();
+;(function () { const used = new Set(window.NC.products.map((p) => p.category + '/' + p.sub)); window.NC.categories.forEach((c) => { c.subs = c.subs.filter((s) => used.has(c.slug + '/' + s[0])); }); })();
