@@ -14,7 +14,7 @@
   const writeBag = (b) => { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch {} updateCount(); };
   const bagCount = () => Object.values(readBag()).reduce((a, b) => a + b, 0);
   function add(id) { const b = readBag(); b[id] = (b[id] || 0) + 1; writeBag(b); }
-  function updateCount() { const el = $('#bag-count'); if (el) el.textContent = bagCount(); }
+  function updateCount() { const el = $('#bag-count'); if (el) { const n = bagCount(); el.textContent = n; el.hidden = !n; } }
 
   /* ---------- product images ---------- */
   const TINTS = { cosmetics: ['#F0E2E4', '#E8D3D8'], perfumes: ['#EDE3E8', '#E2D2DB'], jewelry: ['#F1E8DC', '#E8DAC6'], gifts: ['#F2E4E2', '#EAD6D2'] };
@@ -51,12 +51,14 @@
       <div class="wrap bar">
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
         <a class="brand-mark" href="/" aria-label="NC INC. home"><img src="/images/logo-nc.png" alt="NC INC. logo" width="760" height="657"></a>
-        <a class="brand" href="/" aria-label="NC COSMETICS home"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118"><span class="brand-tag">More than just shopping</span></a>
+        <a class="brand" href="/" aria-label="NC COSMETICS home"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118"></a>
         <div class="tools">
+          
+          <a href="/cart" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-count" id="bag-count" hidden>0</span></a>
           <button class="search-toggle" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
-          <a href="/cart" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-label">Bag</span><span class="bag-count" id="bag-count">0</span></a>
         </div>
       </div>
+      <div class="hline"></div>
       <div class="search-row"><div class="wrap"><form action="/shop" role="search"><input type="search" name="q" placeholder="Search cosmetics, perfumes, jewelry and gifts" aria-label="Search products"><button class="btn btn-solid" type="submit">Search</button></form></div></div>
       <nav id="nav" class="nav" aria-label="Main">
         <ul class="wrap">${items}<li class="all"><a href="/shop">Explore everything ${ARROW}</a></li></ul>
