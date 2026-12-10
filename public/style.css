@@ -264,3 +264,4 @@ body.qv-open{overflow:hidden}
 @keyframes qvf{from{opacity:0}to{opacity:1}}@keyframes qvu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.qv{padding:0;align-items:flex-end}.qv-box{grid-template-columns:1fr;max-height:92vh;padding:56px 18px 22px;gap:18px;width:100%}.qv-info h2{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){.qv-backdrop,.qv-box{animation:none}}
+.qv-actions .add{background:linear-gradient(180deg,#8f2434,#5c1320);border:1px solid #c9a24d;color:#fff}.qv-actions .add:hover{background:linear-gradient(180deg,#a02a3d,#6b1626)}
