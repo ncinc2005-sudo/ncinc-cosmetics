@@ -311,4 +311,48 @@
       location.search = q.toString();
     }
   });
+
+  /* ---------- picture zoom: hover-zoom + full-screen lightbox ---------- */
+  const ZSEL = '.pdp-img img, .g-main img';
+  document.addEventListener('mousemove', (e) => {
+    const im = e.target.closest && e.target.closest(ZSEL);
+    if (!im || !window.matchMedia('(hover:hover)').matches) return;
+    const r = im.getBoundingClientRect();
+    im.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+    im.classList.add('zooming');
+  });
+  document.addEventListener('mouseout', (e) => { const im = e.target.closest && e.target.closest(ZSEL); if (im) im.classList.remove('zooming'); });
+  let lb = null, lbFrom = null;
+  function closeLightbox() { if (lb) { lb.remove(); lb = null; document.body.classList.remove('lb-open'); if (lbFrom && lbFrom.focus) lbFrom.focus(); } }
+  function openLightbox(im) {
+    closeLightbox(); lbFrom = document.activeElement;
+    lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Zoomed picture');
+    lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close zoomed picture">&times;</button><div class="lb-scroll"><img class="lb-img" alt="' + esc(im.alt || '') + '" src="' + (im.currentSrc || im.src) + '"></div><p class="lb-hint">Tap or click to zoom &middot; drag to move</p>';
+    document.body.appendChild(lb); document.body.classList.add('lb-open');
+    lb.querySelector('.lb-close').focus();
+    const sc = lb.querySelector('.lb-scroll'), img = lb.querySelector('.lb-img');
+    let drag = null, moved = false;
+    img.addEventListener('dragstart', (ev) => ev.preventDefault());
+    sc.addEventListener('pointerdown', (ev) => { if (ev.pointerType === 'mouse') { drag = { x: ev.clientX, y: ev.clientY, l: sc.scrollLeft, t: sc.scrollTop }; moved = false; } });
+    window.addEventListener('pointermove', lbMove); window.addEventListener('pointerup', lbUp);
+    function lbMove(ev) { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; sc.scrollLeft = drag.l - dx; sc.scrollTop = drag.t - dy; }
+    function lbUp() { drag = null; }
+    lb._cleanup = () => { window.removeEventListener('pointermove', lbMove); window.removeEventListener('pointerup', lbUp); };
+    img.addEventListener('click', (ev) => {
+      if (moved) { moved = false; return; }
+      const r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+      const z = sc.classList.toggle('zoomed');
+      if (z) { sc.scrollLeft = fx * img.scrollWidth - sc.clientWidth / 2; sc.scrollTop = fy * img.scrollHeight - sc.clientHeight / 2; }
+    });
+    lb.addEventListener('click', (ev) => { if (ev.target === lb || ev.target === sc || ev.target.closest('.lb-close')) { lb._cleanup(); closeLightbox(); } });
+  }
+  document.addEventListener('click', (e) => {
+    const im = e.target.closest && e.target.closest(ZSEL);
+    if (im) { e.preventDefault(); e.stopPropagation(); openLightbox(im); }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!lb) return;
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); lb._cleanup(); closeLightbox(); }
+    else if (e.key === 'Tab') { e.preventDefault(); e.stopImmediatePropagation(); lb.querySelector('.lb-close').focus(); }
+  }, true);
 })();
