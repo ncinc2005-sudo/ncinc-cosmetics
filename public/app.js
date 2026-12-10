@@ -144,7 +144,7 @@
     if (sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
     if (sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
     const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a>${cat ? ` / <a href="/category/${cat.slug}">${cat.name}</a>` : ''}${sub ? ` / ${subName(cat, sub)}` : ''}</nav>`;
-    return `<div class="wrap page-head">${crumbs}<h1>${title}</h1>${cat && !sub ? `<p class="lede">${cat.tagline}</p>` : ''}</div>
+    return `<div class="wrap page-head shop-head">${crumbs}<h1>${title}</h1>${cat && !sub ? `<p class="lede">${cat.tagline}</p>` : ''}</div>
     <div class="wrap shop-layout">
       <div>
         <div class="results-bar"><p>${list.length} ${list.length === 1 ? 'product' : 'products'}</p>

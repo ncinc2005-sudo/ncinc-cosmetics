@@ -223,3 +223,11 @@ p{margin:0 0 1em}
 .btn-lux:hover,.btn-lux:focus-visible{background:linear-gradient(180deg,#a02a3d 0%,#6b1626 100%);border-color:#e8c97f;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(240,215,160,.55),0 12px 26px -10px rgba(125,29,44,.75)}
 .btn-lux:hover::before,.btn-lux:focus-visible::before{left:130%}
 @media (prefers-reduced-motion:reduce){.btn-lux,.btn-lux::before{transition:none}.btn-lux:hover{transform:none}}
+
+/* compact shop heading */
+.shop-head{padding:22px 0 14px}
+.shop-head .crumbs{font-size:.8rem;margin-bottom:6px}
+.shop-head h1{font-size:clamp(1.9rem,3.2vw,2.5rem);line-height:1.1;margin:0 0 4px}
+.shop-head .lede{font-size:.98rem;color:var(--muted);margin:0}
+.shop-layout .results-bar{margin:0 0 20px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.9rem}
+.shop-layout .results-bar select{padding:.3em .6em;font-size:.9rem}
