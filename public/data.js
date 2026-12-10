@@ -200,6 +200,8 @@ window.NC = {
     ['cream-satin-crystal-necklace-bracelet-ring-set', 'Cream Satin Crystal Necklace Bracelet Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
     ['emerald-green-crystal-necklace-and-earring-set', 'Emerald Green Crystal Necklace And Earring Set', 'jewelry', 'jewelry-sets', 4, 'A matching jewelry set, ready to gift or wear.'],
     ['emerald-green-crystal-necklace-bangle-earring-set', 'Emerald Green Crystal Necklace Bangle Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
+    ['gold-bow-bangle-bracelet-collection', 'Gold Bow Bangle Bracelet Collection', 'jewelry', 'bracelets', 2.5, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-designed-chain-bracelets', 'Gold Designed Bracelets', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-and-crystal-bangle-collection', 'Gold And Crystal Bangle Collection', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-clover-necklace-stud-and-bangle-set', 'Gold Clover Necklace Stud And Bangle Set', 'jewelry', 'jewelry-sets', 0, 'A matching jewelry set, ready to gift or wear.'],
     ['gold-coin-collar-necklace-set', 'Gold Coin Collar Necklace Set', 'jewelry', 'necklaces', 7, 'A statement necklace in a rich gold finish.'],
