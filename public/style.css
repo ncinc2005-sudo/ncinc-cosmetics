@@ -301,3 +301,8 @@ body.qv-open{overflow:hidden}
 .card .btn-lux .lux-label{gap:6px}
 .card .btn-lux .lux-was{margin-right:.2em;font-size:.8rem}
 .card .btn-lux .lux-price{font-size:1.08rem;letter-spacing:.02em}
+.card .btn-lux .lux-special{font:600 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e9cf92;margin-right:.2em;white-space:nowrap}
+@media (max-width:420px){.card .btn-lux .lux-special{letter-spacing:.08em;font-size:.6rem}}
+.card .btn-lux:has(.lux-special){gap:6px;padding-left:.5em;padding-right:.5em;letter-spacing:.06em}
+.card .btn-lux:has(.lux-special) .lux-rule{display:none}
+.card .btn-lux .lux-special{font-size:.56rem;letter-spacing:.08em}
