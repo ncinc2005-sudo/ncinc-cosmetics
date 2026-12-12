@@ -426,3 +426,33 @@ h1,h2{color:var(--wine-2)}
 .site-footer li a:hover{color:var(--wine-3)}
 .foot-base{background:linear-gradient(180deg,var(--wine-2),var(--wine-1));color:var(--gold-hi);border-top:1px solid rgba(201,164,92,.6)}
 .qv-box{border-top-color:var(--gold)}
+
+/* ---------- Category bar and tiles: wine band, gold lettering, glint ---------- */
+.nav{background:linear-gradient(180deg,var(--wine-3),var(--wine-2) 55%,var(--wine-1));border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);box-shadow:inset 0 1px 0 rgba(240,223,174,.25),0 10px 24px -16px rgba(42,7,16,.8)}
+.nav>ul>li>a{color:var(--gold-hi);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.84rem;overflow:hidden}
+.nav>ul>li>a::after{bottom:12px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-hi),transparent)}
+.nav>ul>li>a::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(240,223,174,.28),transparent);transform:skewX(-20deg);animation:navGlint 6s ease-in-out infinite}
+@keyframes navGlint{0%,60%{left:-60%}100%{left:140%}}
+.nav>ul>li>a:hover,.nav>ul>li:hover>a{color:#fff;text-shadow:0 0 14px rgba(240,223,174,.7)}
+.nav>ul>li.all{border-left:1px solid rgba(201,164,92,.6)}
+.nav>ul>li.all a{color:var(--gold);}
+.nav .chev{stroke:var(--gold)}
+.menu{margin-top:0}
+
+.tile{position:relative;display:block;padding:10px 10px 18px;border-radius:6px;background:radial-gradient(130% 90% at 50% 0%,var(--wine-3),var(--wine-2) 45%,var(--wine-1));border:1px solid rgba(201,164,92,.55);text-align:center;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;box-shadow:0 20px 40px -24px rgba(42,7,16,.8)}
+.tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 30px 54px -24px rgba(42,7,16,.9),0 0 34px -8px rgba(201,164,92,.4)}
+.tile-img{box-shadow:none;border-radius:3px;border:1px solid rgba(201,164,92,.7)}
+.tile-img::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,236,190,.35),transparent);transform:skewX(-20deg);transition:left .9s ease;pointer-events:none}
+.tile:hover .tile-img::after{left:140%}
+.tile h3{font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--gold-hi);margin:18px 0 2px}
+.tile:hover h3{color:#fff}
+.tile p{color:rgba(251,243,228,.75);font-size:.9rem}
+.tile h3::after{content:'';display:block;width:56px;height:1px;margin:10px auto 8px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@media (max-width:960px){.nav>ul>li>a{padding:13px 16px}.nav>ul>li>a::before{display:none}.menu li a{color:rgba(251,243,228,.8)}.menu li a:hover{color:var(--gold-hi)}}
+@media (prefers-reduced-motion:reduce){.nav>ul>li>a::before{animation:none}}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media (max-width:960px){
+  .menu{background:none!important;border:0!important;box-shadow:none!important}
+  .menu li a{color:rgba(251,243,228,.85)!important}
+  .menu li a:hover,.menu li a:focus-visible{color:var(--gold-hi)!important}
+}
