@@ -475,3 +475,9 @@ h1,h2{color:var(--wine-2)}
 .chips{margin-top:20px}
 .kicker{margin-bottom:.7em}
 @media (max-width:960px){.section{padding:28px 0}.section.tint{padding:32px 0}.hero + .section{padding-top:10px}}
+
+/* Hero: show the whole square collage (no cropping of the top/bottom) */
+.hero{grid-template-columns:minmax(0,min(50%,760px)) 1fr;min-height:0}
+.hero-img{aspect-ratio:1/1}
+.hero-img img{object-fit:contain;object-position:center}
+@media (max-width:960px){.hero{grid-template-columns:1fr}}
