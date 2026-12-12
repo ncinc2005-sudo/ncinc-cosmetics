@@ -1,6 +1,126 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
+
+const SITE = 'https://ncinccosmetics.com';
+const NAME = 'NC COSMETICS';
+const DEFAULT_DESC = 'Cosmetics, perfumes, jewelry and gifts. Good things, all in one place.';
+
+// Load the catalogue (public/data.js) so pages can get their own title, description and share preview.
+let NC = { categories: [], products: [] };
+try {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'public', 'data.js'), 'utf8'), ctx);
+  NC = ctx.window.NC || NC;
+} catch (e) {
+  console.error('Could not read catalogue for SEO:', e.message);
+}
+
+const INFO = {
+  'shopping-guide': 'Shopping guide',
+  'delivery-returns': 'Delivery & returns',
+  privacy: 'Privacy',
+  cookies: 'Cookie settings',
+};
+
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const abs = (u) => (u ? (/^https?:/.test(u) ? u : SITE + (u[0] === '/' ? '' : '/') + u) : SITE + '/images/logo.png');
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '.' : s; };
+
+// Returns { title, desc, canonical, image, jsonLd, noindex } for a request path.
+function metaFor(pathname) {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  const base = { title: NAME + ' | Cosmetics, perfumes, jewelry and gifts', desc: DEFAULT_DESC, canonical: SITE + (p === '/' ? '/' : p), image: '/images/hero.jpg' };
+  if (p === '/') return base;
+  if (p === '/shop') return { ...base, title: 'Shop all | ' + NAME, desc: 'Browse every cosmetic, perfume, jewelry piece and gift we have, with clear prices.' };
+  if (p === '/cart') return { ...base, title: 'Your bag | ' + NAME, noindex: true };
+  if (p.startsWith('/info/')) {
+    const name = INFO[p.slice(6)];
+    return name ? { ...base, title: name + ' | ' + NAME, desc: name + ' for ' + NAME + '.' } : base;
+  }
+  if (p.startsWith('/category/')) {
+    const [slug, sub] = p.slice(10).split('/');
+    const c = NC.categories.find((x) => x.slug === slug);
+    if (!c) return base;
+    const s = sub && c.subs.find((x) => x[0] === sub);
+    const label = s ? s[1] : c.name;
+    return {
+      ...base,
+      title: label + (s ? ' | ' + c.name : '') + ' | ' + NAME,
+      desc: 'Shop ' + label.toLowerCase() + ' at ' + NAME + '. ' + (c.tagline || '') + '.',
+      image: c.image,
+    };
+  }
+  if (p.startsWith('/product/')) {
+    const id = p.slice(9);
+    const prod = NC.products.find((x) => x.id === id);
+    if (!prod) return base;
+    const cat = NC.categories.find((x) => x.slug === prod.category);
+    const price = prod.price > 0 ? prod.price : 0;
+    const desc = clip((price ? 'Only $' + price.toFixed(2) + '. ' : '') + (prod.description || (prod.info && prod.info.purpose) || ''), 300);
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: prod.name,
+      description: clip(prod.description || (prod.info && prod.info.purpose) || prod.name, 500),
+      image: (prod.images && prod.images.length ? prod.images : [prod.image]).filter(Boolean).slice(0, 6).map(abs),
+      category: cat ? cat.name : undefined,
+      sku: prod.id,
+      url: SITE + p,
+      offers: price
+        ? {
+            '@type': 'Offer',
+            price: price.toFixed(2),
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            url: SITE + p,
+          }
+        : undefined,
+    };
+    return { title: prod.name + ' | ' + NAME, desc, canonical: SITE + p, image: prod.image, jsonLd: ld, ogType: 'product' };
+  }
+  return base;
+}
+
+function withMeta(html, m) {
+  const head = [
+    '<title>' + esc(m.title) + '</title>',
+    '<meta name="description" content="' + esc(m.desc) + '">',
+    m.noindex ? '<meta name="robots" content="noindex,follow">' : '<link rel="canonical" href="' + esc(m.canonical) + '">',
+    '<meta property="og:site_name" content="' + NAME + '">',
+    '<meta property="og:type" content="' + (m.ogType || 'website') + '">',
+    '<meta property="og:title" content="' + esc(m.title) + '">',
+    '<meta property="og:description" content="' + esc(m.desc) + '">',
+    '<meta property="og:url" content="' + esc(m.canonical) + '">',
+    m.image ? '<meta property="og:image" content="' + esc(abs(m.image)) + '">' : '',
+    '<meta name="twitter:card" content="' + (m.image ? 'summary_large_image' : 'summary') + '">',
+    '<meta name="twitter:title" content="' + esc(m.title) + '">',
+    '<meta name="twitter:description" content="' + esc(m.desc) + '">',
+    m.image ? '<meta name="twitter:image" content="' + esc(abs(m.image)) + '">' : '',
+    m.jsonLd ? '<script type="application/ld+json">' + JSON.stringify(m.jsonLd).replace(/</g, '\\u003c') + '</script>' : '',
+  ].filter(Boolean).join('\n');
+  return html
+    .replace(/<title>[\s\S]*?<\/title>\s*/, '')
+    .replace(/<meta name="description"[^>]*>\s*/, '')
+    .replace('</head>', head + '\n</head>');
+}
+
+function sitemapXml() {
+  const urls = ['/', '/shop'];
+  NC.categories.forEach((c) => {
+    urls.push('/category/' + c.slug);
+    c.subs.forEach((s) => urls.push('/category/' + c.slug + '/' + s[0]));
+  });
+  Object.keys(INFO).filter((k) => k !== 'cookies').forEach((k) => urls.push('/info/' + k));
+  NC.products.forEach((p) => urls.push('/product/' + p.id));
+  const today = new Date().toISOString().slice(0, 10);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => '  <url><loc>' + esc(SITE + u) + '</loc><lastmod>' + today + '</lastmod></url>').join('\n') + '\n</urlset>\n';
+}
+
+const ROBOTS = 'User-agent: *\nAllow: /\nDisallow: /cart\n\nSitemap: ' + SITE + '/sitemap.xml\n';
 
 const PUBLIC = path.join(__dirname, 'public');
 const PORT = process.env.PORT || 3000;
@@ -44,7 +164,16 @@ http
       return send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
     }
 
+    if (pathname === '/robots.txt') return send(res, 200, 'text/plain; charset=utf-8', ROBOTS);
+    if (pathname === '/sitemap.xml') return send(res, 200, 'application/xml; charset=utf-8', sitemapXml());
+
     const page = pageFor(pathname.replace(/\/+$/, '') || '/');
+    if (page === 'product.html') {
+      const id = pathname.replace(/\/+$/, '').slice(9);
+      if (!NC.products.some((x) => x.id === id)) {
+        return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
+      }
+    }
     const rel = page || pathname.replace(/^\/+/, '');
     const file = path.normalize(path.join(PUBLIC, rel));
 
@@ -57,6 +186,11 @@ http
         return fs.readFile(path.join(PUBLIC, '404.html'), (e2, d2) =>
           send(res, 404, 'text/html; charset=utf-8', e2 ? 'Not found' : d2)
         );
+      }
+      if (page) {
+        let html = data.toString('utf8');
+        try { html = withMeta(html, metaFor(pathname)); } catch (e) { console.error('meta failed:', e.message); }
+        return send(res, 200, 'text/html; charset=utf-8', html);
       }
       send(res, 200, TYPES[path.extname(file)] || 'application/octet-stream', data);
     });
