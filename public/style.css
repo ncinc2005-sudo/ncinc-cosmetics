@@ -316,3 +316,113 @@ body.qv-open{overflow:hidden}
 .orderform .radio{display:flex;gap:8px;align-items:center}
 .orderr{color:#a01c2c;min-height:1.2em;margin:0}
 .ordertext{white-space:pre-wrap;background:#f6f1ec;padding:14px;border-radius:6px;font-size:.85rem;margin-top:16px}
+
+/* ---------- Luxury look: deep wine, champagne gold, ivory (matches ncdime.com) ---------- */
+:root{
+  --gold:#c9a45c; --gold-hi:#f0dfae; --gold-lo:#8f6f2f;
+  --wine-1:#2a0710; --wine-2:#4a0f1a; --wine-3:#6e1b2b; --ivory:#fbf3e4;
+  --bg:#FBF6EC; --pink:#F3E6D0; --panel:#F4EAD7; --line:#E4D5B7; --red:#6e1b2b;
+}
+:focus-visible{outline-color:var(--gold)}
+h1,h2{color:var(--wine-2)}
+.kicker{color:var(--gold-lo);letter-spacing:.24em}
+.section-head h2::after,.section.tint h2::after{content:'';display:block;width:84px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.section-head .link{color:var(--wine-2);border-color:var(--gold)}
+.link:hover{color:var(--gold-lo);border-color:var(--gold-lo)}
+
+/* announcement strip + header */
+.announce{background:linear-gradient(180deg,var(--wine-2),var(--wine-1));border-bottom:1px solid rgba(201,164,92,.6)}
+.site-header{background:linear-gradient(180deg,#fffaf0,#fbf3e4)}
+.hline{height:3px;background:linear-gradient(90deg,var(--wine-1),var(--wine-3),var(--wine-1))}
+.tools{color:var(--wine-3)}
+.bag-count{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--wine-1)}
+.nav{border-top:1px solid rgba(201,164,92,.7);border-bottom:3px solid var(--wine-2);box-shadow:inset 0 -1px 0 rgba(201,164,92,.7)}
+.nav>ul>li>a:hover,.nav>ul>li:hover>a{color:var(--wine-3)}
+.nav>ul>li.all a{color:var(--wine-3)}
+.menu{background:var(--ivory);border-top:2px solid var(--gold);border-color:rgba(201,164,92,.5);box-shadow:0 22px 44px -18px rgba(42,7,16,.45)}
+.menu li a:hover,.menu li a:focus-visible{color:var(--wine-3)}
+.menu-feature{background:radial-gradient(130% 90% at 50% 0%,var(--wine-3),var(--wine-2) 55%,var(--wine-1));color:var(--ivory)}
+.menu-tag{color:var(--gold-hi)}
+
+/* buttons */
+.btn{border-radius:3px}
+.btn-solid{background:linear-gradient(135deg,var(--wine-3),var(--wine-2) 60%,var(--wine-1));color:var(--gold-hi);border:1px solid rgba(201,164,92,.75);box-shadow:0 12px 26px -14px rgba(42,7,16,.9);letter-spacing:.04em}
+.btn-solid:hover{background:linear-gradient(135deg,var(--wine-2),var(--wine-1));border-color:var(--gold);box-shadow:0 14px 30px -12px rgba(42,7,16,.9),0 0 22px -6px rgba(201,164,92,.6)}
+.btn-solid:disabled{background:var(--line);border-color:var(--line);color:var(--muted);box-shadow:none}
+.btn-ghost{color:var(--wine-2);border-color:var(--gold)}
+.btn-ghost:hover{background:var(--wine-2);color:var(--gold-hi)}
+
+/* hero */
+.hero{background:radial-gradient(120% 120% at 70% 20%,var(--wine-3) 0%,var(--wine-2) 45%,var(--wine-1) 100%);border-bottom:1px solid rgba(201,164,92,.6)}
+.hero-copy h1{background:linear-gradient(100deg,var(--gold-lo),var(--gold-hi) 45%,var(--gold) 70%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy .kicker{color:var(--gold)}
+.hero-copy p{color:var(--ivory)}
+.hero-copy .btn-solid{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));color:var(--wine-1);border-color:var(--gold-hi)}
+.hero-copy .btn-solid:hover{filter:brightness(1.07)}
+.hero-img::after{content:'';position:absolute;inset:0;box-shadow:inset -40px 0 60px -30px rgba(42,7,16,.55);pointer-events:none}
+
+/* sections */
+.section.tint{background:radial-gradient(120% 140% at 50% 0%,var(--wine-3),var(--wine-2) 55%,var(--wine-1));border-top:1px solid rgba(201,164,92,.6);border-bottom:1px solid rgba(201,164,92,.6)}
+.section.tint h2{color:var(--gold-hi)}
+.section.tint .kicker{color:var(--gold)}
+.chips a{border:1px solid rgba(201,164,92,.8);background:rgba(251,243,228,.06);color:var(--gold-hi);border-radius:99px;letter-spacing:.04em}
+.chips a:hover{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--wine-1)}
+.chips.stack a,.section:not(.tint) .chips a{color:var(--wine-2);background:var(--ivory)}
+.section:not(.tint) .chips a:hover{background:var(--wine-2);color:var(--gold-hi)}
+
+/* category tiles */
+.tile-img{background:var(--wine-1);border:1px solid rgba(201,164,92,.7);border-radius:4px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,164,92,.55),0 22px 40px -22px rgba(42,7,16,.8)}
+.tile-num{color:var(--gold-hi);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tile h3{color:var(--wine-2);margin-top:26px}
+.tile:hover h3{color:var(--gold-lo)}
+.tile .go{background:rgba(42,7,16,.8);color:var(--gold-hi);border-color:var(--gold)}
+
+/* product cards: wine panel, gold text */
+.card{background:radial-gradient(130% 90% at 50% 0%,var(--wine-3) 0%,var(--wine-2) 45%,var(--wine-1) 100%);border:1px solid rgba(201,164,92,.5)}
+.card:hover{border-color:var(--gold);box-shadow:0 28px 54px -24px rgba(42,7,16,.85),0 0 0 1px rgba(201,164,92,.6),0 0 34px -8px rgba(201,164,92,.35)}
+.card .cat,.card .meta{color:var(--gold)}
+.card h3,.card h3 a{color:var(--ivory)}
+.card .blurb{color:rgba(251,243,228,.78)}
+.card .size{color:var(--gold);opacity:.9}
+.card .price{color:var(--gold-hi)}
+.card .go{background:rgba(42,7,16,.85);color:var(--gold-hi)}
+.card .btn-lux{background:linear-gradient(135deg,var(--gold-lo),var(--gold) 50%,var(--gold-lo));border-color:var(--gold-hi);color:var(--wine-1)}
+.card .btn-lux .lux-price{background:none;-webkit-text-fill-color:var(--wine-1);color:var(--wine-1)}
+.card .btn-lux .lux-label,.card .btn-lux .lux-special,.card .btn-lux .lux-was{color:var(--wine-1)}
+.card .btn-lux .lux-rule{background:linear-gradient(180deg,transparent,var(--wine-2),transparent)}
+.card .btn-lux:hover{background:linear-gradient(135deg,var(--gold),var(--gold-hi) 50%,var(--gold))}
+
+/* shop page */
+.shop-head{border-bottom:1px solid rgba(201,164,92,.6)}
+.shop-head h1{color:var(--wine-2)}
+.crumbs a{color:var(--wine-3)}
+.results-bar select{border-color:rgba(201,164,92,.7);background:var(--ivory)}
+.empty{background:var(--ivory);border:1px solid rgba(201,164,92,.5)}
+
+/* product page */
+.pdp-img,.g-main{background:radial-gradient(120% 100% at 50% 0%,var(--wine-3),var(--wine-2) 55%,var(--wine-1));border:1px solid rgba(201,164,92,.7);box-shadow:0 30px 70px -30px rgba(42,7,16,.9),inset 0 0 60px rgba(201,164,92,.08)}
+.pdp-info h1{color:var(--wine-2)}
+.price.big{background:linear-gradient(100deg,var(--gold-lo),var(--gold) 50%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--serif);font-size:2.2rem}
+.price.big .was,.price.big .save{-webkit-text-fill-color:initial}
+.info-blocks h3{color:var(--gold-lo)}
+.tick li::before{background:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+.size-chip{border-color:rgba(201,164,92,.7);color:var(--wine-2);background:var(--ivory)}
+.g-thumb.on,.g-thumb:hover{border-color:var(--gold)}
+.badge-best{box-shadow:0 8px 18px -8px rgba(42,7,16,.8)}
+
+/* bag + order form */
+.summary{background:linear-gradient(160deg,#fffaf0,#f6ead2);border:1px solid rgba(201,164,92,.6);box-shadow:0 20px 40px -26px rgba(42,7,16,.6)}
+.summary h2{color:var(--wine-2)}
+.lines li{border-color:var(--line)}
+.qty button{border-color:var(--gold);color:var(--wine-2)}
+.remove{color:var(--wine-3)}
+.orderform input:not([type=radio]),.orderform select,.orderform textarea,.orderform fieldset{border-color:rgba(201,164,92,.7)}
+.ordertext{background:#f6ead2;border:1px solid rgba(201,164,92,.5)}
+.search-row input{border-color:var(--gold)}
+
+/* footer */
+.site-footer{background:linear-gradient(180deg,#fffaf0,#f6ead2);border-top:3px solid var(--wine-2);box-shadow:inset 0 1px 0 var(--gold)}
+.site-footer h4{color:var(--wine-3);letter-spacing:.16em}
+.site-footer li a:hover{color:var(--wine-3)}
+.foot-base{background:linear-gradient(180deg,var(--wine-2),var(--wine-1));color:var(--gold-hi);border-top:1px solid rgba(201,164,92,.6)}
+.qv-box{border-top-color:var(--gold)}
