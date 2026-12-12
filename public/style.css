@@ -456,3 +456,6 @@ h1,h2{color:var(--wine-2)}
   .menu li a{color:rgba(251,243,228,.85)!important}
   .menu li a:hover,.menu li a:focus-visible{color:var(--gold-hi)!important}
 }
+
+.hero-img img{object-position:center}
+@media (max-width:960px){.hero-img{aspect-ratio:1/1}}
