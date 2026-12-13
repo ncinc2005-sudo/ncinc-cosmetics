@@ -527,3 +527,7 @@ h1,h2{color:var(--wine-2)}
 /* Title banner v4: simple luxury - smooth satin silver, one fine gold line */
 .site-header{background:linear-gradient(180deg,#fbfbfd 0%,#eef0f4 50%,#dfe2e9 100%);box-shadow:inset 0 1px 0 #fff,0 6px 18px -12px rgba(42,7,16,.45)}
 .site-header::before{height:2px;-webkit-mask:none;mask:none;background:linear-gradient(90deg,transparent,#c9a45c 20%,#f0dfae 50%,#c9a45c 80%,transparent)}
+
+/* Hover swaps to the product's next photo */
+.card-img img.alt{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .5s}
+@media (hover:hover){.card:hover .card-img img.alt{opacity:1}}
