@@ -236,7 +236,6 @@ window.NC = {
     ['amouage-eau-de-parfum-gift-box', 'Amouage Eau de Parfum Gift Box', 'perfumes', 'womens', 35, 'A luxury fragrance in a presentation box.'],
     ['dior-hypnotic-poison-eau-de-parfum', 'Dior Hypnotic Poison Eau de Parfum', 'perfumes', 'womens', 37, 'A sweet, almond and vanilla fragrance.'],
     ['gold-designed-chain-bracelets', 'Gold Designed Bracelets', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
-    ['gold-and-crystal-bangle-collection', 'Gold And Crystal Bangle Collection', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-coin-collar-necklace-set', 'Gold Coin Collar Necklace Set', 'jewelry', 'necklaces', 7, 'A statement necklace in a rich gold finish.'],
     ['gold-hand-chain-bracelet-and-ring', 'Gold Hand Chain Bracelet And Ring', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-necklace-earring-bracelet-and-ring-set', 'Gold Necklace Earring Bracelet And Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching four-piece bridal jewelry set: long statement necklace, drop earrings, bracelet and ring. Gold-plated with fine micro-inlay crystal detail, made for weddings, parties, dinners and anniversaries.'],
