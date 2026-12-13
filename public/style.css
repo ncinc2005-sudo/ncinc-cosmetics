@@ -501,5 +501,5 @@ h1,h2{color:var(--wine-2)}
 .flag-set img{box-shadow:0 0 0 3px rgba(74,15,26,.8),0 2px 8px rgba(0,0,0,.5)}
 
 /* Darker maroon for the flag strip and category bar (kept identical so they match) */
-:root{--bar-grad:linear-gradient(180deg,#a2405a 0%,#8e3049 55%,#7c2339 100%)}
+:root{--bar-grad:linear-gradient(180deg,#3a0a14 0%,#26060d 55%,#170306 100%)}
 .nav,.announce,.announce::after{background:var(--bar-grad)}
