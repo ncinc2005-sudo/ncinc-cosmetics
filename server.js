@@ -150,7 +150,7 @@ function send(res, status, type, body) {
   res.writeHead(status, {
     'Content-Type': type,
     'X-Content-Type-Options': 'nosniff',
-    'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=3600',
+    'Cache-Control': /^(text\/html|text\/css|(application|text)\/javascript)/.test(type) ? 'no-cache' : 'public, max-age=3600',
   });
   res.end(body);
 }
