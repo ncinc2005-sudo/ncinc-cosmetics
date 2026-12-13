@@ -235,7 +235,6 @@ window.NC = {
     ['creed-aventus', 'Creed Aventus', 'perfumes', 'mens', 47, 'A fruity, smoky and woody fragrance.'],
     ['amouage-eau-de-parfum-gift-box', 'Amouage Eau de Parfum Gift Box', 'perfumes', 'womens', 35, 'A luxury fragrance in a presentation box.'],
     ['dior-hypnotic-poison-eau-de-parfum', 'Dior Hypnotic Poison Eau de Parfum', 'perfumes', 'womens', 37, 'A sweet, almond and vanilla fragrance.'],
-    ['gold-bow-bangle-bracelet-collection', 'Gold Bow Bangle Bracelet Collection', 'jewelry', 'bracelets', 2.5, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-designed-chain-bracelets', 'Gold Designed Bracelets', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-and-crystal-bangle-collection', 'Gold And Crystal Bangle Collection', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-coin-collar-necklace-set', 'Gold Coin Collar Necklace Set', 'jewelry', 'necklaces', 7, 'A statement necklace in a rich gold finish.'],
