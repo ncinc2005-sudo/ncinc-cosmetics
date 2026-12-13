@@ -499,3 +499,13 @@ h1,h2{color:var(--wine-2)}
 .announce{background:linear-gradient(180deg,var(--wine-3),var(--wine-2) 55%,var(--wine-1));border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);box-shadow:inset 0 1px 0 rgba(240,223,174,.25)}
 .announce::after{background:linear-gradient(180deg,var(--wine-3),var(--wine-2) 55%,var(--wine-1));-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 9%,transparent 91%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 9%,transparent 91%,#000 100%)}
 .flag-set img{box-shadow:0 0 0 3px rgba(74,15,26,.8),0 2px 8px rgba(0,0,0,.5)}
+
+/* Title banner: light silver luxury (brushed-metal sheen + slow glint) */
+.site-header{overflow-x:clip;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0,rgba(255,255,255,.18) 2px,rgba(255,255,255,0) 4px),
+ linear-gradient(180deg,#fbfbfd 0%,#eceef2 45%,#dcdfe6 100%);
+ border-bottom:1px solid #b9bdc8;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.7),0 6px 18px -12px rgba(42,7,16,.45)}
+.site-header>*{position:relative;z-index:1}
+.site-header::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-130%) skewX(-20deg);animation:silverGlint 9s ease-in-out infinite}
+@keyframes silverGlint{0%,60%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){.site-header::after{animation:none}}
