@@ -136,7 +136,7 @@
 
   /* ---------- pages ---------- */
   function home() {
-    const pick = ['gold-floral-necklace-set', 'dior-sauvage-eau-de-parfum', 'vintage-body-lotion'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
+    const pick = ['gold-necklace-earring-bracelet-and-ring-set', 'dior-sauvage-eau-de-parfum', 'vintage-body-lotion'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
       <div class="hero-img"><img src="/images/hero-luxe.jpg" alt="Cosmetics, perfumes, jewelry and gifts from NC Cosmetics" width="1400" height="1400"></div>
@@ -205,7 +205,7 @@
     const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
     return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a></nav></div>
     <div class="wrap pdp">
-      <div class="pdp-img">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${p.info ? gallery(p) : media(p)}</div>
+      <div class="pdp-img">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${(p.info || (p.images && p.images.length > 1)) ? gallery(p) : media(p)}</div>
       <div class="pdp-info">
         <h1>${esc(p.name)}</h1>
         <p class="price big">${p.was ? `<s class="was">${money(p.was)}</s> ` : ''}${money(p.price)}${p.was ? ` <span class="save">${p.category === 'perfumes' ? (p.wasMarket ? 'Marketplace price: ' : 'Coupon applied: ') + Math.round((1 - p.price / p.was) * 100) + '% off · ' : ''}Save ${money(p.was - p.price)}</span>` : ''}${!p.was && p.category === 'perfumes' ? ' <span class="save">Clearance price</span>' : ''}</p>
