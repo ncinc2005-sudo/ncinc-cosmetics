@@ -278,7 +278,7 @@ const jsets = {'gold-rose-plate-leaf-necklace-earring-bracelet-and-ring-set': 6,
 
 /* ---- Payment setup: fill these in. Leave a number empty and customers are told the number is sent to them on WhatsApp. ---- */
 window.NC.pay = {
-  whatsapp: '', // business WhatsApp in international format, digits only, e.g. '17205551234'
+  whatsapp: '252634751987', // business WhatsApp in international format, digits only, e.g. '17205551234'
   methods: [
     { id: 'zaad', label: 'Zaad (Telesom)', where: 'Somaliland', number: '', holder: '' },
     { id: 'edahab', label: 'eDahab (Somtel)', where: 'Somaliland', number: '', holder: '' },
