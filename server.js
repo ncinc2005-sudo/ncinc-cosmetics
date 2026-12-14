@@ -120,7 +120,10 @@ function sitemapXml() {
     urls.map((u) => '  <url><loc>' + esc(SITE + u) + '</loc><lastmod>' + today + '</lastmod></url>').join('\n') + '\n</urlset>\n';
 }
 
-const ROBOTS = 'User-agent: *\nAllow: /\nDisallow: /cart\n\nSitemap: ' + SITE + '/sitemap.xml\n';
+const ROBOTS = 'User-agent: *\nAllow: /\nDisallow: /cart\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ' + SITE + '/sitemap.xml\n';
+
+const orders = require('./orders');
+orders.init(NC);
 
 const PUBLIC = path.join(__dirname, 'public');
 const PORT = process.env.PORT || 3000;
@@ -167,6 +170,9 @@ http
       return send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
     }
 
+    if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname === '/api/order') {
+      return orders.handle(req, res, pathname);
+    }
     if (pathname === '/robots.txt') return send(res, 200, 'text/plain; charset=utf-8', ROBOTS);
     if (pathname === '/sitemap.xml') return send(res, 200, 'application/xml; charset=utf-8', sitemapXml());
 

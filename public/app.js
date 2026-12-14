@@ -309,8 +309,19 @@
     const ref = 'NC' + String(Date.now()).slice(-6);
     const text = ['NC COSMETICS order ' + ref, ...rows.map((r) => r.qty + ' x ' + r.p.name + ' - ' + money(r.p.price * r.qty)), 'Subtotal: ' + money(total),
       'Name: ' + g('name'), 'Phone: ' + g('phone'), 'Country: ' + g('country'), 'Address: ' + g('addr'), 'Payment: ' + (m.label || ''), g('note') ? 'Notes: ' + g('note') : ''].filter(Boolean).join('\n');
-    LASTORDER = { name: g('name'), ref, total, pay: g('pay'), text };
-    writeBag({}); history.replaceState(null, '', '/cart'); $('#main').innerHTML = cart(); window.scrollTo(0, 0);
+    const btn = e.target.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    const done = (r, saved) => {
+      const fref = r || ref;
+      const t = saved ? text.replace(ref, fref) : text;
+      LASTORDER = { name: g('name'), ref: fref, total, pay: g('pay'), text: t };
+      writeBag({}); history.replaceState(null, '', '/cart'); $('#main').innerHTML = cart(); window.scrollTo(0, 0);
+    };
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      name: g('name'), phone: g('phone'), country: g('country'), addr: g('addr'), pay: g('pay'), note: g('note'),
+      items: rows.map((r) => ({ id: r.p.id, qty: r.qty })) }) })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => done(j.ref, true))
+      .catch(() => done(null, false));
   });
   document.addEventListener('click', (e) => {
     const co = e.target.closest('[data-copyorder]');
