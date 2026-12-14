@@ -202,6 +202,13 @@ async function handle(req, res, pathname) {
       const [moves] = await db().query('SELECT * FROM stock_moves ORDER BY id DESC LIMIT 100');
       json(res, 200, { orders, totals: t, inventory: await inventory(), moves, low: LOW_STOCK, mail: !!(process.env.SMTP_HOST && process.env.MAIL_TO), pay: CAT.pay }); return true;
     }
+    if (pathname === '/admin/api/test-email' && req.method === 'POST') {
+      const fake = { ref: 'TEST', name: 'Test customer', phone: '+000', country: 'Test', addr: 'This is only a test', pay: 'test', note: '', total: 0, items: [{ id: 'x', name: 'Test notification', qty: 1, price: 0 }] };
+      const r = [];
+      try { const a = await pushNtfy(fake); if (a) r.push(a); } catch (e) { r.push('phone alert failed: ' + e.message); }
+      try { r.push('email ' + await notifyEmail(fake)); } catch (e) { r.push('email failed: ' + e.message.slice(0, 200)); }
+      json(res, 200, { result: r.join('; ') }); return true;
+    }
     if (pathname === '/admin/api/status' && req.method === 'POST') {
       const b = await readJson(req); await setStatus(String(b.ref), String(b.status)); json(res, 200, { ok: true }); return true;
     }

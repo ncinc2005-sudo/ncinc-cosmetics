@@ -35,7 +35,7 @@ function pill(s){return '<span class="pill '+s+'">'+s+'</span>'}
 function render(){if(!D)return;const m=$('#m');
  if(tab==='dash'){const inv=D.inventory,low=inv.filter(i=>i.status==='low'||i.status==='out').sort((a,b)=>a.onhand-b.onhand);
   const inTot=inv.reduce((a,i)=>a+i.incoming,0),outTot=inv.reduce((a,i)=>a+i.outgoing,0),stock=inv.reduce((a,i)=>a+Math.max(0,i.onhand),0);
-  m.innerHTML=(D.mail?'':'<div class="warnbox"><b>Email alerts are not switched on yet.</b> New orders still appear here; email needs the mail settings.</div>')+
+  m.innerHTML='<p><button class="s" onclick="testMail()">Send test notification</button></p>'+(D.mail?'':'<div class="warnbox"><b>Email alerts are not switched on yet.</b> New orders still appear here; email needs the mail settings.</div>')+
   `<div class="cards"><div class="card"><b>${D.totals.n}</b><span>Orders taken</span></div><div class="card"><b>${D.totals.fresh||0}</b><span>New, waiting for you</span></div><div class="card"><b>${D.totals.today||0}</b><span>Orders today</span></div><div class="card"><b>${money(D.totals.rev)}</b><span>Order value (not cancelled)</span></div>
   <div class="card"><b>${inTot}</b><span>Units received (incoming)</span></div><div class="card"><b>${outTot}</b><span>Units sold (outgoing)</span></div><div class="card"><b>${stock}</b><span>Units in stock now</span></div></div>
   <h2>Finishing soon (${D.low} or fewer left)</h2>`+(low.length?`<div class="scroll"><table><tr><th>Product</th><th>Left</th><th>Waiting in new orders</th><th></th></tr>${low.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.onhand} ${pill(i.status)}</td><td>${i.pending}</td><td><button class="s" onclick="restock('${esc(i.id)}')">Add stock</button></td></tr>`).join('')}</table></div>`:'<p class="mut">Nothing is running low. Set your stock counts in the Inventory tab to start tracking.</p>')+
@@ -53,6 +53,7 @@ function custMsg(o){const m=((D.pay||{}).methods||[]).find(x=>x.id===o.pay)||{};
   'Reply here with your payment screenshot or transaction ID. We ship once payment is confirmed.'].join('\n')}
 function notifyCust(ref,how){const o=D.orders.find(x=>x.ref===ref);if(!o)return;const t=custMsg(o),ph=(o.phone||'').replace(/[^\d+]/g,'');
  if(how==='wa')window.open('https://wa.me/'+ph.replace(/\D/g,'')+'?text='+encodeURIComponent(t),'_blank');else location.href='sms:'+ph+'?&body='+encodeURIComponent(t)}
+async function testMail(){try{const j=await api('test-email',{});alert(j.result)}catch(e){alert(e.message)}}
 function tog(r){open=open===r?null:r;render()}
 async function setSt(ref,s){if(s==='cancelled'&&!confirm('Cancel this order? Any stock already taken out goes back.'))return;try{await api('status',{ref,status:s});await load()}catch(e){alert(e.message)}}
 async function stock(id,mode){const v=document.getElementById('q_'+id).value;if(v==='')return alert('Type a quantity first');try{await api('stock',{product_id:id,qty:Number(v),mode:mode==='set'?'set':'add'});await load()}catch(e){alert(e.message)}}
