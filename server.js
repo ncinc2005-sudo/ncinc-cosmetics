@@ -155,6 +155,9 @@ function send(res, status, type, body) {
   res.end(body);
 }
 
+process.on('uncaughtException', (e) => console.error('uncaught:', e.message));
+process.on('unhandledRejection', (e) => console.error('unhandled:', e && e.message));
+
 http
   .createServer((req, res) => {
     let pathname;
@@ -167,7 +170,26 @@ http
     if (pathname === '/robots.txt') return send(res, 200, 'text/plain; charset=utf-8', ROBOTS);
     if (pathname === '/sitemap.xml') return send(res, 200, 'application/xml; charset=utf-8', sitemapXml());
 
-    const page = pageFor(pathname.replace(/\/+$/, '') || '/');
+    // Duplicate URLs: send raw page files and trailing-slash variants to the one clean address.
+    const clean = pathname.replace(/\/+$/, '') || '/';
+    const alias = { '/index.html': '/', '/shop.html': '/shop', '/cart.html': '/cart', '/product.html': '/shop', '/info.html': '/info/shopping-guide', '/404.html': '/' };
+    const target = alias[clean] || (pathname !== clean && pathname.length > 1 ? clean : null);
+    if (target) {
+      res.writeHead(301, { Location: target, 'Cache-Control': 'public, max-age=3600' });
+      return res.end();
+    }
+
+    const page = pageFor(clean);
+    // Unknown categories, sub-categories and info pages are real 404s (not a 200 page that looks empty).
+    const parts = clean.split('/');
+    if (clean.startsWith('/category/')) {
+      const c = NC.categories.find((x) => x.slug === parts[2]);
+      const ok = c && parts.length <= 4 && (!parts[3] || c.subs.some((x) => x[0] === parts[3]));
+      if (!ok) return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
+    }
+    if (clean.startsWith('/info/') && !INFO[parts[2]]) {
+      return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
+    }
     if (page === 'product.html') {
       const id = pathname.replace(/\/+$/, '').slice(9);
       if (!NC.products.some((x) => x.id === id)) {
