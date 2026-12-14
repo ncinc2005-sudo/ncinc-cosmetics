@@ -280,8 +280,8 @@ const jsets = {'gold-rose-plate-leaf-necklace-earring-bracelet-and-ring-set': 6,
 window.NC.pay = {
   whatsapp: '252634751987', // business WhatsApp in international format, digits only, e.g. '17205551234'
   methods: [
-    { id: 'zaad', label: 'Zaad (Telesom)', where: 'Somaliland', number: '', holder: '' },
-    { id: 'edahab', label: 'eDahab (Somtel)', where: 'Somaliland', number: '', holder: '' },
+    { id: 'zaad', label: 'Zaad (Telesom)', where: 'Somaliland', number: '252634751987', holder: 'Nimcaan Cisse', merchant: '446770', merchantName: 'NC INC' },
+    { id: 'edahab', label: 'eDahab (Somtel)', where: 'Somaliland', number: '252654751987', holder: 'Nimcaan Cisse', merchant: '702527', merchantName: 'NC INC' },
     { id: 'telebirr', label: 'Telebirr', where: 'Ethiopia', number: '', holder: '' },
     { id: 'bank', label: 'Bank transfer / other', where: 'Any', number: '', holder: '' }
   ]

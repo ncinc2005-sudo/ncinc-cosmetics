@@ -245,7 +245,7 @@
     return `<div class="wrap page-head"><h1>Order received</h1></div><div class="wrap" style="padding-bottom:88px;max-width:640px">
       <p>Thank you, ${esc(o.name)}. Your order <strong>${esc(o.ref)}</strong> total is <strong>${money(o.total)}</strong>.</p>
       <h2 style="margin-top:24px">To pay: ${esc(m.label || '')}</h2>
-      ${m.number ? `<p>Send <strong>${money(o.total)}</strong> to <strong>${esc(m.number)}</strong>${m.holder ? ' (' + esc(m.holder) + ')' : ''}. Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : `<p>We will send you the ${esc(m.label || 'payment')} number on WhatsApp. Please send your order below so we can reply.</p>`}
+      ${m.merchant ? `<p>Pay <strong>${money(o.total)}</strong> to merchant number <strong>${esc(m.merchant)}</strong> (${esc(m.merchantName || '')}). Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : ''}${m.number ? `<p>${m.merchant ? 'Or send to the personal number' : 'Send <strong>' + money(o.total) + '</strong> to'} <strong>${esc(m.number)}</strong>${m.holder ? ' (' + esc(m.holder) + ')' : ''}. Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : `<p>We will send you the ${esc(m.label || 'payment')} number on WhatsApp. Please send your order below so we can reply.</p>`}
       <p>After you pay, send the screenshot or transaction ID on WhatsApp. We ship once the payment is confirmed.</p>
       ${link ? `<p><a class="btn btn-solid" href="${link}" target="_blank" rel="noopener">Send order on WhatsApp</a></p>` : ''}
       <p><button class="btn" type="button" data-copyorder>Copy order details</button></p>

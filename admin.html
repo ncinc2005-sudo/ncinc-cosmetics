@@ -49,7 +49,7 @@ function det(o){const wa=(o.phone||'').replace(/\D/g,'');return `<tr class="det"
 function custMsg(o){const m=((D.pay||{}).methods||[]).find(x=>x.id===o.pay)||{};
  const lines=o.items.map(i=>i.qty+' x '+i.name+(i.price?' - '+money(i.price*i.qty):' - price on request'));
  return ['Hello '+o.name+', thank you for your order from NC COSMETICS.','Order '+o.ref,...lines,'Total: '+money(o.total),
-  m.number?'To pay: send '+money(o.total)+' by '+(m.label||'')+' to '+m.number+(m.holder?' ('+m.holder+')':'')+' and use '+o.ref+' as the reference.':'We will send you the payment number shortly.',
+  m.number||m.merchant?'To pay '+money(o.total)+' by '+(m.label||'')+':'+(m.merchant?'\nMerchant number '+m.merchant+' ('+(m.merchantName||'')+')':'')+(m.number?'\n'+(m.merchant?'Or personal number ':'Number ')+m.number+(m.holder?' ('+m.holder+')':''):'')+'\nUse '+o.ref+' as the reference.':'We will send you the payment number shortly.',
   'Reply here with your payment screenshot or transaction ID. We ship once payment is confirmed.'].join('\n')}
 function notifyCust(ref,how){const o=D.orders.find(x=>x.ref===ref);if(!o)return;const t=custMsg(o),ph=(o.phone||'').replace(/[^\d+]/g,'');
  if(how==='wa')window.open('https://wa.me/'+ph.replace(/\D/g,'')+'?text='+encodeURIComponent(t),'_blank');else location.href='sms:'+ph+'?&body='+encodeURIComponent(t)}
