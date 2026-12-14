@@ -247,7 +247,7 @@
       <h2 style="margin-top:24px">To pay: ${esc(m.label || '')}</h2>
       ${m.merchant ? `<p>Pay <strong>${money(o.total)}</strong> to merchant number <strong>${esc(m.merchant)}</strong> (${esc(m.merchantName || '')}). Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : ''}${m.number ? `<p>${m.merchant ? 'Or send to the personal number' : 'Send <strong>' + money(o.total) + '</strong> to'} <strong>${esc(m.number)}</strong>${m.holder ? ' (' + esc(m.holder) + ')' : ''}. Use <strong>${esc(o.ref)}</strong> as the reference.</p>` : `<p>We will send you the ${esc(m.label || 'payment')} number on WhatsApp. Please send your order below so we can reply.</p>`}
       <p>After you pay, send the screenshot or transaction ID on WhatsApp. We ship once the payment is confirmed.</p>
-      ${link ? `<p><a class="btn btn-solid" href="${link}" target="_blank" rel="noopener">Send order on WhatsApp</a></p>` : ''}
+      ${link ? `<p class="muted">Opening WhatsApp in a few seconds so you can send your order to us. Tap <strong>Send</strong> in WhatsApp to finish.</p><p><a class="btn btn-solid" href="${link}" target="_blank" rel="noopener">Send order on WhatsApp</a></p>` : ''}
       <p><button class="btn" type="button" data-copyorder>Copy order details</button></p>
       <pre class="ordertext">${esc(o.text)}</pre></div>`;
   }
@@ -315,6 +315,13 @@
       const t = saved ? text.replace(ref, fref) : text;
       LASTORDER = { name: g('name'), ref: fref, total, pay: g('pay'), text: t };
       writeBag({}); history.replaceState(null, '', '/cart'); $('#main').innerHTML = cart(); window.scrollTo(0, 0);
+      const wa = PAY().whatsapp;
+      if (wa) {
+        const mine = LASTORDER;
+        setTimeout(() => {
+          if (LASTORDER === mine && location.pathname === '/cart') location.href = 'https://wa.me/' + wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(mine.text);
+        }, 3500);
+      }
     };
     fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
       name: g('name'), phone: g('phone'), country: g('country'), addr: g('addr'), pay: g('pay'), note: g('note'),
