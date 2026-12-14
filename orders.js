@@ -46,7 +46,24 @@ const prod = (id) => CAT.products.find((p) => p.id === id);
 
 // ---------- email ----------
 let transporter = null;
+async function pushNtfy(order) {
+  const topic = process.env.NTFY_TOPIC; if (!topic) return null;
+  const lines = order.items.map((i) => `${i.qty} x ${i.name}`);
+  const body = [`${order.name} - ${order.phone}`, ...lines, `Total ${money(order.total)}`, `Pay: ${order.pay}`, `${order.country}, ${order.addr}`].join('\n');
+  const r = await fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+    method: 'POST', body,
+    headers: { Title: `New order ${order.ref} ${money(order.total)}`, Tags: 'shopping_cart', Priority: 'high', Click: 'https://ncinccosmetics.com/admin' },
+  });
+  if (!r.ok) throw new Error('ntfy ' + r.status);
+  return 'phone alert sent';
+}
 async function notify(order) {
+  const out = [];
+  try { const a = await pushNtfy(order); if (a) out.push(a); } catch (e) { out.push('phone alert failed: ' + e.message); }
+  try { out.push(await notifyEmail(order)); } catch (e) { out.push('email failed: ' + e.message.slice(0, 120)); }
+  return out.join('; ').slice(0, 250);
+}
+async function notifyEmail(order) {
   const to = process.env.MAIL_TO;
   if (!nodemailer || !process.env.SMTP_HOST || !to) return 'email not configured';
   if (!transporter) {
