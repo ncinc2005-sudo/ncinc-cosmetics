@@ -531,3 +531,6 @@ h1,h2{color:var(--wine-2)}
 /* Hover swaps to the product's next photo */
 .card-img img.alt{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .5s}
 @media (hover:hover){.card:hover .card-img img.alt{opacity:1}}
+
+.foot-grid{grid-template-columns:1fr 2fr 1.3fr 1.3fr}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}

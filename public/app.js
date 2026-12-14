@@ -76,6 +76,7 @@
           <li><a href="/info/delivery-returns">Delivery &amp; returns</a></li>
           <li><a href="/info/privacy">Privacy</a></li>
           <li><a href="/info/cookies">Cookie settings</a></li></ul></div>
+        <div><h4>Our other store</h4><ul class="pairs"><li><a href="https://ncdime.com/" rel="noopener">NC ELECTRONICS: used iPhone, Samsung, MacBook &amp; iPad</a></li></ul></div>
       </div>
       <div class="foot-base"><div class="wrap"><p>&copy; 2026 NC COSMETICS. All rights reserved.</p><p>Secure checkout</p></div></div>
     </footer>`;
