@@ -306,7 +306,7 @@ window.NC.pay = {
     ['Beauty of Joseon', /^beauty of joseon/i], ['Melao', /^melao/i], ['Aichun Beauty', /^aichun/i],
     ['Medicube', /^medicube/i], ['Purito', /^purito/i], ['Acure', /^acure/i], ['PanOxyl', /^panoxyl/i],
     ['Truskin', /^truskin/i], ['Mixsoon', /^mixsoon/i], ['Round Lab', /^round lab/i], ["I'm From", /^i.?m from/i],
-    ['Skin1004', /^centella/i], ['Axis-Y', /^dark spot correcting glow/i],
+    ['Centella', /^centella/i], ['Axis-Y', /^dark spot correcting glow/i],
     ['Daynee', /^daynee/i], ['Neocell', /^neocell/i], ['Fino', /^fino/i], ['Laneige', /^laneige/i], ['Nizoral', /^nizoral/i],
     ['Bio-Oil', /^bio oil/i], ['Vaseline', /^vaseline/i], ['Mielle', /^mielle/i], ['IKT', /^ikt/i],
     ['Egyptian Magic', /^egyptian magic/i],
