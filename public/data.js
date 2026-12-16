@@ -307,6 +307,8 @@ window.NC.pay = {
     ['Medicube', /^medicube/i], ['Purito', /^purito/i], ['Acure', /^acure/i], ['PanOxyl', /^panoxyl/i],
     ['Truskin', /^truskin/i], ['Mixsoon', /^mixsoon/i], ['Round Lab', /^round lab/i], ["I'm From", /^i.?m from/i],
     ['Centella', /^centella/i], ['Axis-Y', /^dark spot correcting glow/i],
+    ["Nature's Answer", /^licorice root/i], ['Kirkland', /^minoxidil/i], ['Dr. Althea', /^345 relief/i], ['Tosowoong', /^arbutin/i],
+    ['Derma Roller', /^derma (stamp|roller)/i], ['Spa', /^spa socks/i], ['Maison Francis Kurkdjian', /^four-bottle luxury perfume/i],
     ['Daynee', /^daynee/i], ['Neocell', /^neocell/i], ['Fino', /^fino/i], ['Laneige', /^laneige/i], ['Nizoral', /^nizoral/i],
     ['Bio-Oil', /^bio oil/i], ['Vaseline', /^vaseline/i], ['Mielle', /^mielle/i], ['IKT', /^ikt/i],
     ['Egyptian Magic', /^egyptian magic/i],
