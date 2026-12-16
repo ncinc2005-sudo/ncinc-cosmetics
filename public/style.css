@@ -534,3 +534,8 @@ h1,h2{color:var(--wine-2)}
 
 .foot-grid{grid-template-columns:1fr 2fr 1.3fr 1.3fr}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* brand and type pages */
+.facet-letter{font-family:var(--serif,inherit);font-size:1.6rem;margin:28px 0 10px}
+.facet-links{margin:4px 0 12px}.facet-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.menu-wide ul.cols{columns:3;column-gap:28px}.menu-wide ul.cols li{break-inside:avoid}

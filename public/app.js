@@ -42,6 +42,14 @@
           <div class="menu-feature"><p class="menu-tag">${c.tagline}</p><a class="btn btn-solid" href="/category/${c.slug}">Shop all ${c.name.toLowerCase()}</a></div>
         </div>
       </li>`).join('');
+    const bmenu = (window.NC.brands || []).filter((b) => b.count > 1);
+    const facets = `
+      <li class="has-menu"><a href="/brand">Brands${CHEV}</a>
+        <div class="menu menu-wide" role="group" aria-label="Brands"><ul class="cols">${bmenu.map((b) => `<li><a href="/brand/${b.slug}">${esc(b.name)}</a></li>`).join('')}</ul>
+        <div class="menu-feature"><p class="menu-tag">Every maker, one page each</p><a class="btn btn-solid" href="/brand">All brands</a></div></div></li>
+      <li class="has-menu"><a href="/type">Shop by type${CHEV}</a>
+        <div class="menu" role="group" aria-label="Product types"><ul>${(window.NC.types || []).map((t) => `<li><a href="/type/${t.slug}">${esc(t.name)}</a></li>`).join('')}</ul>
+        <div class="menu-feature"><p class="menu-tag">Creams, sunscreen, serums and more</p><a class="btn btn-solid" href="/type">All product types</a></div></div></li>`;
     return `
     <a class="skip" href="#main">Skip to content</a>
     <div class="announce">
@@ -61,7 +69,7 @@
       <div class="hline"></div>
       <div class="search-row"><div class="wrap"><form action="/shop" role="search"><input type="search" name="q" placeholder="Search cosmetics, perfumes, jewelry and gifts" aria-label="Search products"><button class="btn btn-solid" type="submit">Search</button></form></div></div>
       <nav id="nav" class="nav" aria-label="Main">
-        <ul class="wrap">${items}<li class="all"><a href="/shop">Explore everything ${ARROW}</a></li></ul>
+        <ul class="wrap">${items}${facets}<li class="all"><a href="/shop">Explore everything ${ARROW}</a></li></ul>
       </nav>
     </header>`;
   }
@@ -70,7 +78,7 @@
     <footer class="site-footer">
       <div class="wrap foot-grid">
         <div class="foot-brand"><img src="/images/logo-nc-inc.png" alt="NC INC. logo" loading="lazy"><p>Quality has no compromise.</p></div>
-        <div><h4>Shop</h4><ul class="pairs">${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}<li><a href="/shop">All products</a></li></ul></div>
+        <div><h4>Shop</h4><ul class="pairs">${categories.map((c) => `<li><a href="/category/${c.slug}">${c.name}</a></li>`).join('')}<li><a href="/brand">Shop by brand</a></li><li><a href="/type">Shop by type</a></li><li><a href="/shop">All products</a></li></ul></div>
         <div><h4>Help</h4><ul class="pairs">
           <li><a href="/info/shopping-guide">Shopping guide</a></li>
           <li><a href="/info/delivery-returns">Delivery &amp; returns</a></li>
@@ -174,8 +182,34 @@
 `;
   }
 
+  /* ---------- brand and product-type pages ---------- */
+  const brandBy = (slug) => (window.NC.brands || []).find((b) => b.slug === slug);
+  const typeBy = (slug) => (window.NC.types || []).find((t) => t.slug === slug);
+  function facet(kind, slug) {
+    const isBrand = kind === 'brand';
+    const all = (isBrand ? window.NC.brands : window.NC.types) || [];
+    const noun = isBrand ? 'brand' : 'type';
+    const crumbBase = `<a href="/">Home</a> / <a href="/shop">Shop</a> / <a href="/${kind}">${isBrand ? 'Brands' : 'Shop by type'}</a>`;
+    if (!slug) {
+      document.title = (isBrand ? 'Shop by brand' : 'Shop by product type') + ' | NC COSMETICS';
+      const body = isBrand
+        ? [...new Set(all.map((b) => b.name[0].toUpperCase().replace(/[^A-Z]/, '#')))].sort().map((L) => `<h2 class="facet-letter">${L}</h2><div class="chips stack">${all.filter((b) => b.name[0].toUpperCase().replace(/[^A-Z]/, '#') === L).map((b) => `<a href="/brand/${b.slug}">${esc(b.name)} <span class="muted">(${b.count})</span></a>`).join('')}</div>`).join('')
+        : `<div class="chips stack">${all.map((t) => `<a href="/type/${t.slug}">${esc(t.name)} <span class="muted">(${t.count})</span></a>`).join('')}</div>`;
+      return `<div class="wrap page-head shop-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / ${isBrand ? 'Brands' : 'Shop by type'}</nav><h1>${isBrand ? 'Shop by brand' : 'Shop by product type'}</h1><p class="lede">${isBrand ? 'Every maker we carry, each with its own page.' : 'Creams, sunscreen, serums and more, each on its own page.'}</p></div><div class="wrap facet-index" style="padding-bottom:72px">${body}</div>`;
+    }
+    const f = all.find((x) => x.slug === slug); if (!f) return notFound();
+    const list = products.filter((p) => p[isBrand ? 'brand' : 'type'] === slug);
+    document.title = (isBrand ? f.name : f.name) + ' | NC COSMETICS';
+    const other = isBrand
+      ? [...new Set(list.map((p) => p.type).filter(Boolean))].map(typeBy).filter(Boolean).map((t) => `<a href="/type/${t.slug}">${esc(t.name)}</a>`)
+      : [...new Set(list.map((p) => p.brand).filter(Boolean))].map(brandBy).filter(Boolean).map((b) => `<a href="/brand/${b.slug}">${esc(b.name)}</a>`);
+    return `<div class="wrap page-head shop-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / <a href="/${kind}">${isBrand ? 'Brands' : 'Shop by type'}</a> / ${esc(f.name)}</nav><h1>${esc(f.name)}</h1><p class="lede">${list.length} ${list.length === 1 ? 'product' : 'products'}${isBrand ? '' : ' in this type'}</p>${other.length > 1 ? `<div class="chips stack" style="margin-top:14px"><span class="muted" style="align-self:center">${isBrand ? 'Browse by type:' : 'Browse by brand:'}</span>${other.join('')}</div>` : ''}</div>
+    <div class="wrap shop-layout"><div>${grid(list)}</div></div>`;
+  }
+
   function shop() {
     const parts = location.pathname.split('/').filter(Boolean);
+    if (parts[0] === 'brand' || parts[0] === 'type') return facet(parts[0], parts[1] || null);
     const q = new URLSearchParams(location.search);
     let cat = null, sub = null;
     if (parts[0] === 'category') { cat = catBy(parts[1]); sub = parts[2] || null; if (!cat) return notFound(); }
@@ -204,12 +238,13 @@
     const cat = catBy(p.category);
     document.title = `${p.name} | NC COSMETICS`;
     const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
-    return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a></nav></div>
+    return `<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/${cat.slug}">${cat.name}</a> / <a href="/category/${cat.slug}/${p.sub}">${subName(cat, p.sub)}</a>${p.brand ? ` / <a href="/brand/${p.brand}">${esc((brandBy(p.brand) || {}).name || '')}</a>` : ''}</nav></div>
     <div class="wrap pdp">
       <div class="pdp-img">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${(p.info || (p.images && p.images.length > 1)) ? gallery(p) : media(p)}</div>
       <div class="pdp-info">
         <h1>${esc(p.name)}</h1>
         <p class="price big">${p.was ? `<s class="was">${money(p.was)}</s> ` : ''}${money(p.price)}${p.was ? ` <span class="save">${p.category === 'perfumes' ? (p.wasMarket ? 'Marketplace price: ' : 'Coupon applied: ') + Math.round((1 - p.price / p.was) * 100) + '% off · ' : ''}Save ${money(p.was - p.price)}</span>` : ''}${!p.was && p.category === 'perfumes' ? ' <span class="save">Clearance price</span>' : ''}</p>
+        ${p.brand || p.type ? `<p class="facet-links muted">${p.brand ? `By <a href="/brand/${p.brand}">${esc((brandBy(p.brand) || {}).name || '')}</a>` : ''}${p.brand && p.type ? ' · ' : ''}${p.type ? `<a href="/type/${p.type}">${esc((typeBy(p.type) || {}).name || '')}</a>` : ''}</p>` : ''}
         <p>${esc(p.description)}</p>
         ${p.info ? `<p class="size-chip">${esc(p.info.size)}</p>` : ''}
         ${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}

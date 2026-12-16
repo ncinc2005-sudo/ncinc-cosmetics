@@ -39,6 +39,17 @@ function metaFor(pathname) {
     const name = INFO[p.slice(6)];
     return name ? { ...base, title: name + ' | ' + NAME, desc: name + ' for ' + NAME + '.' } : base;
   }
+  if (p === '/brand' || p === '/type') {
+    const b = p === '/brand';
+    return { ...base, title: (b ? 'Shop by brand' : 'Shop by product type') + ' | ' + NAME, desc: b ? 'Browse every brand we carry at ' + NAME + ', each with its own page.' : 'Shop creams, sunscreen, serums, cleansers and more at ' + NAME + '.' };
+  }
+  if (p.startsWith('/brand/') || p.startsWith('/type/')) {
+    const b = p.startsWith('/brand/');
+    const f = (b ? NC.brands : NC.types || []).find((x) => x.slug === p.split('/')[2]);
+    if (!f) return base;
+    const first = NC.products.find((x) => x[b ? 'brand' : 'type'] === f.slug);
+    return { ...base, title: f.name + (b ? '' : ' skincare') + ' | ' + NAME, desc: 'Shop ' + f.name + (b ? ' products' : '') + ' at ' + NAME + '. ' + f.count + ' ' + (f.count === 1 ? 'item' : 'items') + ' with clear prices.', image: first && first.image };
+  }
   if (p.startsWith('/category/')) {
     const [slug, sub] = p.slice(10).split('/');
     const c = NC.categories.find((x) => x.slug === slug);
@@ -113,6 +124,9 @@ function sitemapXml() {
     urls.push('/category/' + c.slug);
     c.subs.forEach((s) => urls.push('/category/' + c.slug + '/' + s[0]));
   });
+  urls.push('/brand', '/type');
+  (NC.brands || []).forEach((b) => urls.push('/brand/' + b.slug));
+  (NC.types || []).forEach((t) => urls.push('/type/' + t.slug));
   Object.keys(INFO).filter((k) => k !== 'cookies').forEach((k) => urls.push('/info/' + k));
   NC.products.forEach((p) => urls.push('/product/' + p.id));
   const today = new Date().toISOString().slice(0, 10);
@@ -142,7 +156,7 @@ const TYPES = {
 
 function pageFor(pathname) {
   if (pathname === '/' || pathname === '') return 'index.html';
-  if (pathname === '/shop' || pathname.startsWith('/category/')) return 'shop.html';
+  if (pathname === '/shop' || pathname.startsWith('/category/') || pathname === '/brand' || pathname.startsWith('/brand/') || pathname === '/type' || pathname.startsWith('/type/')) return 'shop.html';
   if (pathname.startsWith('/product/')) return 'product.html';
   if (pathname === '/cart') return 'cart.html';
   if (pathname.startsWith('/info/')) return 'info.html';
@@ -192,6 +206,10 @@ http
       const c = NC.categories.find((x) => x.slug === parts[2]);
       const ok = c && parts.length <= 4 && (!parts[3] || c.subs.some((x) => x[0] === parts[3]));
       if (!ok) return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
+    }
+    if (clean.startsWith('/brand/') || clean.startsWith('/type/')) {
+      const list = clean.startsWith('/brand/') ? NC.brands : NC.types;
+      if (parts.length > 3 || !(list || []).some((x) => x.slug === parts[2])) return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
     }
     if (clean.startsWith('/info/') && !INFO[parts[2]]) {
       return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));

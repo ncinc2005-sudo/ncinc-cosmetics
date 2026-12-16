@@ -293,3 +293,66 @@ window.NC.pay = {
     { id: 'bank', label: 'Bank transfer / other', where: 'Any', number: '', holder: '' }
   ]
 };
+
+/* ---- Brand and product-type pages: derived from each product's name so new products are sorted automatically. ---- */
+;(function () {
+  const NC = window.NC;
+  const slugify = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // [name shown, test against the product name]. First match wins.
+  const BRANDS = [
+    ['CeraVe', /^cerave/i], ['Cetaphil', /^cetaphil/i], ['Neutrogena', /^neutrogena/i], ['Garnier', /^garnier/i],
+    ['Isntree', /^isntree/i], ['Anua', /^anua/i], ['COSRX', /^cosrx/i], ['Eucerin', /^eucerin/i],
+    ['La Roche-Posay', /^la roche/i], ['The Ordinary', /^the ordinary|^high adherence/i], ['Some By Mi', /^some by mi/i],
+    ['Beauty of Joseon', /^beauty of joseon/i], ['Melao', /^melao/i], ['Aichun Beauty', /^aichun/i],
+    ['Medicube', /^medicube/i], ['Purito', /^purito/i], ['Acure', /^acure/i], ['PanOxyl', /^panoxyl/i],
+    ['Truskin', /^truskin/i], ['Mixsoon', /^mixsoon/i], ['Round Lab', /^round lab/i], ["I'm From", /^i.?m from/i],
+    ['Skin1004', /^centella/i], ['Axis-Y', /^dark spot correcting glow/i],
+    ['Daynee', /^daynee/i], ['Neocell', /^neocell/i], ['Fino', /^fino/i], ['Laneige', /^laneige/i], ['Nizoral', /^nizoral/i],
+    ['Bio-Oil', /^bio oil/i], ['Vaseline', /^vaseline/i], ['Mielle', /^mielle/i], ['IKT', /^ikt/i],
+    ['Egyptian Magic', /^egyptian magic/i],
+    ["Victoria's Secret", /^victoria/i], ['Dior', /^dior/i], ['Chanel', /^(bleu de )?chanel|^bleu de chanel/i],
+    ['Yves Saint Laurent', /^yves saint laurent/i], ['Giorgio Armani', /^giorgio armani/i], ['Hugo Boss', /^hugo boss/i],
+    ['Valentino', /^valentino/i], ['Burberry', /^burberry/i], ['Nishane', /^nishane/i], ['Tom Ford', /^tom ford/i],
+    ['Narciso Rodriguez', /^narciso/i], ['Givenchy', /^givenchy/i], ['Gucci', /^gucci/i], ['Hermès', /^terre d.?herm/i],
+    ['Prada', /^prada/i], ['Kayali', /^kayali/i], ['Parfums de Marly', /^parfums de marly/i], ['Montblanc', /^montblanc/i],
+    ['Jean Paul Gaultier', /^jean paul/i], ['Creed', /^creed/i], ['Amouage', /^amouage/i],
+  ];
+  const own = 'NC Cosmetics';
+  const TYPES = [
+    ['sunscreen', 'Sunscreen', /sunscreen|\bspf\b|uv filter|zero cast/i],
+    ['hair-care', 'Hair Care', /shampoo|conditioner|hair|rosemary|minoxidil|nizoral|wax stick|scalp/i],
+    ['lip-care', 'Lip Care', /lip/i],
+    ['supplements', 'Vitamins & Supplements', /gummies|tablets|collagen peptides|supplement/i],
+    ['toners', 'Toners & Pads', /toner|toning|pad\b/i],
+    ['serums', 'Serums & Ampoules', /serum|ampoule|essence|booster|arbutin|solutions/i],
+    ['cleansers', 'Cleansers & Face Wash', /cleanser|cleansing|face wash|foaming wash|acne foaming|make-up remover|micellar|soap/i],
+    ['masks', 'Masks', /mask|masque/i],
+    ['scrubs', 'Scrubs & Exfoliants', /scrub|aha bha/i],
+    ['body-care', 'Body Care', /body (lotion|wash|oil|scrub)|shower|stretch marks|vaseline|hand cream|bio oil/i],
+    ['oils', 'Oils & Butters', /\boil\b|butter/i],
+    ['tools', 'Tools & Accessories', /derma (roller|stamp)|socks|gloves/i],
+    ['creams', 'Creams & Moisturizers', /cream|moisturi[sz]|lotion|gel|panthenol|retinol|relief|egyptian magic|acne system|solution set/i],
+  ];
+  const ORDER_FIX = { 'Retinol Intense Eye Cream': 'creams' };
+  const brandOf = (p) => {
+    if (p.category === 'cosmetics' && !p.brandNew) return own;
+    for (const [n, re] of BRANDS) if (re.test(p.name)) return n;
+    return null;
+  };
+  const typeOf = (p) => {
+    if (p.category !== 'cosmetics') return null;
+    const key = p.name + ' ' + (p.sub === 'supplements' ? 'supplement' : '');
+    for (const [s, , re] of TYPES) if (re.test(key)) return s;
+    return 'creams';
+  };
+  const brands = {}, types = {};
+  NC.products.forEach((p) => {
+    if (p.category === 'jewelry' || p.category === 'gifts') return;
+    const b = brandOf(p);
+    if (b) { p.brand = slugify(b); (brands[p.brand] = brands[p.brand] || { slug: p.brand, name: b, count: 0 }).count++; }
+    const t = typeOf(p);
+    if (t) { p.type = t; if (!types[t]) types[t] = { slug: t, name: TYPES.find((x) => x[0] === t)[1], count: 0 }; types[t].count++; }
+  });
+  NC.brands = Object.values(brands).sort((a, b) => (a.name === own ? -1 : b.name === own ? 1 : a.name.localeCompare(b.name)));
+  NC.types = TYPES.map((x) => types[x[0]]).filter(Boolean);
+})();
