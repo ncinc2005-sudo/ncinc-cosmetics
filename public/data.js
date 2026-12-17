@@ -278,6 +278,11 @@ window.NC = {
     ['gold-diamond-cut-textured-bangle-stack', 'Gold Diamond-Cut Textured Bangle Stack', 'jewelry', 'bracelets', 0, 'A stack of gold-tone bangles with a sparkling diamond-cut texture.'],
     ['gold-coin-dot-bangle-stack', 'Gold Coin Dot Bangle Stack', 'jewelry', 'bracelets', 0, 'A stack of gold-tone bangles in a textured coin-dot pattern.'],
     ['gold-chevron-beaded-bangle-stack', 'Gold Chevron Beaded Bangle Stack', 'jewelry', 'bracelets', 0, 'A stack of gold-tone bangles with a chevron pattern and beaded edges.'],
+    ['gold-crystal-pave-square-bangle', 'Gold Crystal Pavé Square Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and a clear pavé crystal square charm.'],
+    ['gold-black-crystal-pave-square-bangle', 'Gold Black Crystal Pavé Square Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and a black pavé-framed crystal square charm.'],
+    ['gold-black-crystal-butterfly-bangle', 'Gold Black Crystal Butterfly Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and a crystal butterfly charm set with black stone wings.'],
+    ['gold-crystal-heart-bangle', 'Gold Crystal Heart Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and an openwork heart charm set with a clear crystal.'],
+    ['silver-crystal-heart-bangle', 'Silver Crystal Heart Bangle', 'jewelry', 'bracelets', 0, 'A silver-tone wire bangle with sliding bead accents and an openwork heart charm set with a clear crystal.'],
   ].map(([id, name, category, sub, price, description, info]) => ({ id, name, category, sub, price, description, info })),
 };
 
