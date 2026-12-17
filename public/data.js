@@ -277,7 +277,7 @@ window.NC = {
     ['gold-pave-bar-bangle', 'Gold Pavé Bar Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle with multiple rows of pavé crystal bars.'],
     ['gold-mixed-bar-bangle', 'Gold Mixed Bar Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle mixing plain and pavé crystal bar rows.'],
     ['3pc-Gold-Silver-Rose-Gold-Versace-engraved-Bracelet', '3pc-Gold-Silver-Rose-Gold-Versace-engraved-Bracelet', 'jewelry', 'bracelets', 0, '3pc-Gold-Silver-Rose-Gold-Versace-engraved-Bracelet'],
-    ['3pc-Tri-tone-bangle-Bracelet-set Gold-Silver-Rose-Gold-tones', '3pc-Tri-tone-bangle-Bracelet-set Gold-Silver-Rose-Gold-tones', 'jewelry', 'bracelets', 0, '3pc-Tri-tone-bangle-Bracelet-set Gold-Silver-Rose-Gold-tones'],
+    ['3pc-Tri-tone-bangle-Bracelet-set-Gold-Silver-Rose-Gold-tones', '3pc-Tri-tone-bangle-Bracelet-set-Gold-Silver-Rose-Gold-tones', 'jewelry', 'bracelets', 0, '3pc-Tri-tone-bangle-Bracelet-set-Gold-Silver-Rose-Gold-tones'],
     ['3pcs-Stainless-steel-casual-color-Bracelets', '3pcs-Stainless-steel-casual-color-Bracelets', 'jewelry', 'bracelets', 0, '3pcs-Stainless-steel-casual-color-Bracelets'],
     ['Gold-stainless-steel-stylish-Bracelet-bangle-Kada', 'Gold-stainless-steel-stylish-Bracelet-bangle-Kada', 'jewelry', 'bracelets', 0, 'Gold-stainless-steel-stylish-Bracelet-bangle-Kada'],
     ['gorgeous-design-Gold-Silver-Rose-Gold-stainless-steel-Bracelet', 'gorgeous-design-Gold-Silver-Rose-Gold-stainless-steel-Bracelet', 'jewelry', 'bracelets', 0, 'gorgeous-design-Gold-Silver-Rose-Gold-stainless-steel-Bracelet'],
