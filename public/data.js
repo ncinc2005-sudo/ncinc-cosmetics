@@ -283,6 +283,17 @@ window.NC = {
     ['gold-black-crystal-butterfly-bangle', 'Gold Black Crystal Butterfly Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and a crystal butterfly charm set with black stone wings.'],
     ['gold-crystal-heart-bangle', 'Gold Crystal Heart Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone wire bangle with sliding bead accents and an openwork heart charm set with a clear crystal.'],
     ['silver-crystal-heart-bangle', 'Silver Crystal Heart Bangle', 'jewelry', 'bracelets', 0, 'A silver-tone wire bangle with sliding bead accents and an openwork heart charm set with a clear crystal.'],
+    ['gold-paneled-pave-square-bangle', 'Gold Paneled Pavé Square Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle with alternating pavé crystal and ribbed panel sections.'],
+    ['gold-ribbed-bar-bangle', 'Gold Ribbed Bar Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle with a fluted ribbed-bar design.'],
+    ['gold-pave-bar-bangle', 'Gold Pavé Bar Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle with multiple rows of pavé crystal bars.'],
+    ['gold-mixed-bar-bangle', 'Gold Mixed Bar Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle mixing plain and pavé crystal bar rows.'],
+    ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
+    ['gold-multicolor-crystal-starburst-slider-bracelet', 'Gold Multicolor Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with multicolor baguette crystal starburst charms.'],
+    ['gold-black-crystal-starburst-slider-bracelet', 'Gold Black Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with black baguette crystal starburst charms.'],
+    ['gold-pink-crystal-starburst-slider-bracelet', 'Gold Pink Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with pink baguette crystal starburst charms.'],
+    ['gold-tassel-necklace-earring-bracelet-and-ring-set', 'Gold Tassel Necklace, Earring, Bracelet And Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching gold-tone four-piece set with woven tassel-knot charms: multi-strand necklace, drop earrings, bracelet and ring.'],
+    ['gold-pastel-crystal-drop-earrings-trio', 'Gold Pastel Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in pastel pink and clear crystal colorways.'],
+    ['gold-ruby-amber-crystal-drop-earrings-trio', 'Gold Ruby And Amber Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in black, amber and ruby crystal colorways.'],
   ].map(([id, name, category, sub, price, description, info]) => ({ id, name, category, sub, price, description, info })),
 };
 
