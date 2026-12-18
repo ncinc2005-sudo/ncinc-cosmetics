@@ -285,7 +285,7 @@ window.NC = {
     ['Gold-Silver-Rose-Gold-Premium-Bracelet', 'Gold-Silver-Rose-Gold-Premium-Bracelet', 'jewelry', 'bracelets', 0, 'Gold-Silver-Rose-Gold-Premium-Bracelet'],
     ['Rolex-Inspired-Classic-Gold-Bangle-Bracelet', 'Rolex-Inspired-Classic-Gold-Bangle-Bracelet', 'jewelry', 'bracelets', 0, 'Rolex-Inspired-Classic-Gold-Bangle-Bracelet'],
     ['Stainless-Steel-Gold-Diamond-Open-Bracelet-Kada', 'Stainless-Steel-Gold-Diamond-Open-Bracelet-Kada', 'jewelry', 'bracelets', 0, 'Stainless-Steel-Gold-Diamond-Open-Bracelet-Kada'],
-    ['3pc-set-stainless-steel-Kada-Bracelet', '3pc-set-stainless-steel-Kada-Bracelet', 'jewelry', 'bracelets', 0, '3pc-set-stainless-steel-Kada-Bracelet'],
+    ['3pc-Set-Stainless-Steel-Kada-Bracelet', '3pc-Set-Stainless-Steel-Kada-Bracelet', 'jewelry', 'bracelets', 0, '3pc-Set-Stainless-Steel-Kada-Bracelet'],
     ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
     ['gold-multicolor-crystal-starburst-slider-bracelet', 'Gold Multicolor Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with multicolor baguette crystal starburst charms.'],
     ['gold-black-crystal-starburst-slider-bracelet', 'Gold Black Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with black baguette crystal starburst charms.'],
