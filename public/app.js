@@ -349,7 +349,13 @@
       setInterval(() => {
         idx = (idx + 1) % list.length;
         el.classList.add('is-fading');
-        setTimeout(() => { el.innerHTML = cardInner(list[idx]); el.classList.remove('is-fading'); }, 350);
+        setTimeout(() => {
+          el.innerHTML = cardInner(list[idx]);
+          el.classList.remove('is-fading');
+          el.classList.add('is-entering', 'is-shining');
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-entering')));
+          setTimeout(() => el.classList.remove('is-shining'), 1050);
+        }, 420);
       }, 4200 + Number(el.dataset.rot) * 900);
     });
   }
