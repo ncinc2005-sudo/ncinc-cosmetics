@@ -148,7 +148,13 @@
     const pick = ['gold-necklace-earring-bracelet-and-ring-set', 'dior-sauvage-eau-de-parfum', 'vintage-body-lotion'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
-      <div class="hero-img"><img src="/images/hero-luxe.jpg" alt="Cosmetics, perfumes, jewelry and gifts from NC Cosmetics" width="1400" height="1400"></div>
+      <div class="hero-img">
+        <img src="/images/hero-luxe.jpg" alt="Cosmetics, perfumes, jewelry and gifts from NC Cosmetics" width="1400" height="1400">
+        <a class="hero-quad" style="left:0;top:0" href="/category/cosmetics" aria-label="Shop cosmetics"></a>
+        <a class="hero-quad" style="left:50%;top:0" href="/category/perfumes" aria-label="Shop perfumes"></a>
+        <a class="hero-quad" style="left:0;top:50%" href="/category/jewelry" aria-label="Shop jewelry"></a>
+        <a class="hero-quad" style="left:50%;top:50%" href="/category/gifts" aria-label="Shop gifts"></a>
+      </div>
       <div class="hero-copy">
         <p class="kicker">More than just shopping</p>
         <h1>Good things,<br>all in one place.</h1>
