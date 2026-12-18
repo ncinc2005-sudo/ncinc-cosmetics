@@ -9,11 +9,21 @@
   const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>';
 
   /* ---------- homepage "Discover the collection" rotators ---------- */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
   const ROTATOR_SETS = [
-    ['gold-necklace-earring-bracelet-and-ring-set', 'gold-designed-chain-bracelets', 'gold-ribbed-bar-bangle', 'gold-heart-tassel-necklace-earring-bracelet-and-ring-set', 'gold-ruby-amber-crystal-drop-earrings-trio'],
-    ['dior-sauvage-eau-de-parfum', 'chanel-mini-perfume-collection-gift-set', 'ysl-libre-vanille-couture', 'chanel-coco-mademoiselle-eau-de-parfum', 'creed-aventus'],
-    ['vintage-body-lotion', 'watermelon-sugar-scrub', 'vitamin-c-serum', 'garnier-vitamin-c-serum', 'anua-heartleaf-pore-control-cleansing-oil'],
-  ].map((ids) => ids.map((id) => products.find((p) => p.id === id)).filter(Boolean));
+    { cat: 'jewelry', anchor: 'gold-necklace-earring-bracelet-and-ring-set' },
+    { cat: 'perfumes', anchor: 'dior-sauvage-eau-de-parfum' },
+    { cat: 'cosmetics', anchor: 'vintage-body-lotion' },
+  ].map(({ cat, anchor }) => {
+    const all = products.filter((p) => p.category === cat && p.image);
+    const first = all.find((p) => p.id === anchor);
+    const rest = shuffle(all.filter((p) => p.id !== anchor));
+    return first ? [first, ...rest] : rest;
+  });
 
   /* ---------- bag (per browser, localStorage) ---------- */
   const KEY = 'nc-bag';
