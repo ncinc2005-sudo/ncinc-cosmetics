@@ -134,7 +134,7 @@
   function card(p) {
     const c = catBy(p.category);
     return `<article class="card">
-      <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${media(p)}${p.image && p.images && p.images.length > 1 ? `<img class="alt" src="${p.images[1]}" alt="" loading="lazy">` : ''}<span class="go">${ARROW}</span></a>
+      <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${media(p)}${p.image && p.images && p.images.length > 1 && !p.noHoverAlt ? `<img class="alt" src="${p.images[1]}" alt="" loading="lazy">` : ''}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
       ${p.info ? `<p class="blurb">${esc(p.info.purpose)}</p><p class="size">${esc(p.info.size)}</p>` : ''}
