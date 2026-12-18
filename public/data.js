@@ -290,9 +290,9 @@ window.NC = {
     ['gold-pink-crystal-pendant-necklace-and-earring-set', 'Gold Pink Crystal Pendant Necklace And Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching gold-tone set with a pink crystal pendant and drop earrings, framed in pavé crystal.'],
     ['gold-black-crystal-drop-necklace-and-earring-set', 'Gold Black Crystal Drop Necklace And Earring Set', 'jewelry', 'jewelry-sets', 0, 'A matching gold-tone set with a black crystal drop pendant and earrings, framed in pavé crystal.'],
     ['gold-burgundy-crystal-drop-earrings', 'Gold Burgundy Crystal Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings set with a burgundy crystal stone.'],
-    ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
     ['gold-pastel-crystal-drop-earrings-trio', 'Gold Pastel Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in pastel pink and clear crystal colorways.'],
     ['gold-ruby-amber-crystal-drop-earrings-trio', 'Gold Ruby And Amber Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in black, amber and ruby crystal colorways.'],
+    ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
   ].map(([id, name, category, sub, price, description, info]) => ({ id, name, category, sub, price, description, info })),
 };
 
