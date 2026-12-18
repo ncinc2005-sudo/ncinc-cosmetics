@@ -235,7 +235,6 @@ window.NC = {
     ['creed-aventus', 'Creed Aventus', 'perfumes', 'mens', 47, 'A fruity, smoky and woody fragrance.'],
     ['amouage-eau-de-parfum-gift-box', 'Amouage Eau de Parfum Gift Box', 'perfumes', 'womens', 35, 'A luxury fragrance in a presentation box.'],
     ['dior-hypnotic-poison-eau-de-parfum', 'Dior Hypnotic Poison Eau de Parfum', 'perfumes', 'womens', 37, 'A sweet, almond and vanilla fragrance.'],
-    ['gold-designed-chain-bracelets', 'Gold Designed Bracelets', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-hand-chain-bracelet-and-ring', 'Gold Hand Chain Bracelet And Ring', 'jewelry', 'bracelets', 3, 'A gold-tone leaf-vine hand chain connecting a wrist bracelet to a ring.'],
     ['gold-leaf-vine-flower-hand-chain-ring', 'Gold Leaf Vine Flower Hand Chain Ring', 'jewelry', 'bracelets', 0, 'A gold-tone leaf-vine hand chain with a flower medallion, connecting a wrist bracelet to a ring.'],
     ['gold-leaf-vine-sunburst-hand-chain-ring', 'Gold Leaf Vine Sunburst Hand Chain Ring', 'jewelry', 'bracelets', 0, 'A gold-tone leaf-vine hand chain with an oval sunburst medallion, connecting a wrist bracelet to a ring.'],
