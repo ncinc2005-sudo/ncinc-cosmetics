@@ -31,21 +31,10 @@
   const writeBag = (b) => { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch {} updateCount(); };
   const bagCount = () => Object.values(readBag()).reduce((a, b) => a + b, 0);
   function add(id) { const b = readBag(); b[id] = (b[id] || 0) + 1; writeBag(b); }
-  function updateCount() { const el = $('#bag-count'); if (el) { const n = bagCount(); el.textContent = n; el.hidden = !n; } }
-  let toastTimer = null;
-  function showAddedToast(p) {
-    let el = $('#nc-toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'nc-toast';
-      el.className = 'nc-toast';
-      el.setAttribute('role', 'status');
-      document.body.appendChild(el);
-    }
-    el.innerHTML = `<span class="nc-toast-msg">${p ? esc(p.name) : 'Item'} added to your bag.</span><a class="btn btn-solid" href="/cart">View bag &amp; checkout</a><button class="nc-toast-x" aria-label="Dismiss">&times;</button>`;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 4800);
+  function updateCount() {
+    const n = bagCount();
+    const el = $('#bag-count'); if (el) { el.textContent = n; el.hidden = !n; }
+    const co = $('#checkout-link'); if (co) co.hidden = !n;
   }
 
   /* ---------- product images ---------- */
@@ -94,6 +83,7 @@
         <a class="brand" href="/" aria-label="NC COSMETICS home"><img src="/images/logo-nc-cosmetics.png" alt="NC COSMETICS" width="1200" height="118"></a>
         <div class="tools">
           
+          <a class="checkout-link" id="checkout-link" href="/cart?order=1" hidden>Checkout</a>
           <a href="/cart" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-count" id="bag-count" hidden>0</span></a>
           <button class="search-toggle" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
         </div>
@@ -441,11 +431,8 @@
     if (!t) return;
     if (t.classList.contains('add')) {
       add(t.dataset.id);
-      const n = $('#added'); if (n) n.textContent = 'Added to your bag.';
+      const n = $('#added'); if (n) n.textContent = 'Added to your bag. Checkout is next to the bag icon above.';
       t.textContent = 'Added'; setTimeout(() => (t.textContent = 'Add to bag'), 1200);
-      showAddedToast(products.find((x) => x.id === t.dataset.id));
-    } else if (t.classList.contains('nc-toast-x')) {
-      const el = $('#nc-toast'); if (el) el.classList.remove('show');
     } else if (t.dataset.inc || t.dataset.dec || t.dataset.rm) {
       const b = readBag(), id = t.dataset.inc || t.dataset.dec || t.dataset.rm;
       if (t.dataset.inc) b[id] = (b[id] || 0) + 1;
