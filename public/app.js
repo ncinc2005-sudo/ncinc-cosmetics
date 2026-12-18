@@ -8,6 +8,13 @@
   const ARROW = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>';
 
+  /* ---------- homepage "Discover the collection" rotators ---------- */
+  const ROTATOR_SETS = [
+    ['gold-necklace-earring-bracelet-and-ring-set', 'gold-designed-chain-bracelets', 'gold-ribbed-bar-bangle', 'gold-heart-tassel-necklace-earring-bracelet-and-ring-set', 'gold-ruby-amber-crystal-drop-earrings-trio'],
+    ['dior-sauvage-eau-de-parfum', 'chanel-mini-perfume-collection-gift-set', 'ysl-libre-vanille-couture', 'chanel-coco-mademoiselle-eau-de-parfum', 'creed-aventus'],
+    ['vintage-body-lotion', 'watermelon-sugar-scrub', 'vitamin-c-serum', 'garnier-vitamin-c-serum', 'anua-heartleaf-pore-control-cleansing-oil'],
+  ].map((ids) => ids.map((id) => products.find((p) => p.id === id)).filter(Boolean));
+
   /* ---------- bag (per browser, localStorage) ---------- */
   const KEY = 'nc-bag';
   const readBag = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -131,21 +138,19 @@
     document.body.appendChild(el); document.body.classList.add('qv-open');
     el.querySelector('.qv-close').focus();
   }
-  function card(p) {
+  function cardInner(p) {
     const c = catBy(p.category);
-    return `<article class="card">
-      <a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${media(p)}${p.image && p.images && p.images.length > 1 && !p.noHoverAlt ? `<img class="alt" src="${p.images[1]}" alt="" loading="lazy">` : ''}<span class="go">${ARROW}</span></a>
+    return `<a class="card-img" href="/product/${p.id}" tabindex="-1" aria-hidden="true">${p.best ? '<span class="badge-best">&#9733; Best seller</span>' : ''}${media(p)}${p.image && p.images && p.images.length > 1 && !p.noHoverAlt ? `<img class="alt" src="${p.images[1]}" alt="" loading="lazy">` : ''}<span class="go">${ARROW}</span></a>
       <p class="meta"><span class="cat">${c.name}</span></p>
       <h3><a href="/product/${p.id}">${esc(p.name)}</a></h3>
       ${p.info ? `<p class="blurb">${esc(p.info.purpose)}</p><p class="size">${esc(p.info.size)}</p>` : ''}
-      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span>${p.was ? `<s class="lux-was">${money(p.was)}</s>` : (p.category === 'perfumes' ? '<span class="lux-special">Clearance price</span>' : '')}<span class="lux-price">${money(p.price)}</span>` : ''}</a>
-    </article>`;
+      <a class="btn btn-solid btn-block btn-lux" href="/product/${p.id}" aria-label="${p.price > 0 ? `Buy now, ${esc(p.name)}, ${money(p.price)}` : `Enquire about ${esc(p.name)}, price on request`}"><span class="lux-label">${p.price > 0 ? 'Buy now' : 'Enquire now'} ${ARROW}</span>${p.price > 0 ? `<span class="lux-rule" aria-hidden="true"></span>${p.was ? `<s class="lux-was">${money(p.was)}</s>` : (p.category === 'perfumes' ? '<span class="lux-special">Clearance price</span>' : '')}<span class="lux-price">${money(p.price)}</span>` : ''}</a>`;
   }
+  function card(p) { return `<article class="card">${cardInner(p)}</article>`; }
   const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
 
   /* ---------- pages ---------- */
   function home() {
-    const pick = ['gold-necklace-earring-bracelet-and-ring-set', 'dior-sauvage-eau-de-parfum', 'vintage-body-lotion'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
     return `
     <section class="hero">
       <div class="hero-img">
@@ -166,7 +171,7 @@
 
     <section class="section"><div class="wrap">
       <div class="section-head"><p class="kicker">Discover the collection</p><h2>Find your favourites.</h2><a class="link" href="/shop">Explore the latest ${ARROW}</a></div>
-      <div class="feat-grid">${pick.map(card).join('')}</div>
+      <div class="feat-grid">${ROTATOR_SETS.map((list, i) => `<article class="card rotator" data-rot="${i}">${list[0] ? cardInner(list[0]) : ''}</article>`).join('')}</div>
     </div></section>
 
     <section class="section tint"><div class="wrap center">
@@ -335,6 +340,19 @@
   const views = { home, shop, product, cart, info, notfound: notFound };
   document.body.innerHTML = header() + `<main id="main">${(views[page] || notFound)()}</main>` + footer();
   updateCount();
+
+  if (page === 'home' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.feat-grid .rotator').forEach((el) => {
+      const list = ROTATOR_SETS[Number(el.dataset.rot)];
+      if (!list || list.length < 2) return;
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % list.length;
+        el.classList.add('is-fading');
+        setTimeout(() => { el.innerHTML = cardInner(list[idx]); el.classList.remove('is-fading'); }, 350);
+      }, 4200 + Number(el.dataset.rot) * 900);
+    });
+  }
 
   document.addEventListener('submit', (e) => {
     if (e.target.id !== 'orderform') return;
