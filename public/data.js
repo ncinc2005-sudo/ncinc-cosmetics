@@ -270,6 +270,7 @@ window.NC = {
     ['gold-multicolor-crystal-starburst-slider-bracelet', 'Gold Multicolor Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with multicolor baguette crystal starburst charms.'],
     ['gold-black-crystal-starburst-slider-bracelet', 'Gold Black Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with black baguette crystal starburst charms.'],
     ['gold-pink-crystal-starburst-slider-bracelet', 'Gold Pink Crystal Starburst Slider Bracelet', 'jewelry', 'bracelets', 0, 'An adjustable gold-tone slider bracelet with pink baguette crystal starburst charms.'],
+    ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
     ['gold-coin-collar-necklace-set', 'Gold Coin Collar Necklace Set', 'jewelry', 'necklaces', 7, 'A statement necklace in a rich gold finish.'],
     ['gold-necklace-earring-bracelet-and-ring-set', 'Gold Necklace Earring Bracelet And Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching four-piece bridal jewelry set: long statement necklace, drop earrings, bracelet and ring. Gold-plated with fine micro-inlay crystal detail, made for weddings, parties, dinners and anniversaries.'],
     ['clear-crystal-necklace-earring-bracelet-and-ring-set', 'Clear Crystal Necklace Earring Bracelet And Ring Set', 'jewelry', 'jewelry-sets', 0, 'A matching four-piece set with clear square crystals: pendant necklace, stud earrings, bracelet and ring.'],
@@ -292,7 +293,6 @@ window.NC = {
     ['gold-burgundy-crystal-drop-earrings', 'Gold Burgundy Crystal Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings set with a burgundy crystal stone.'],
     ['gold-pastel-crystal-drop-earrings-trio', 'Gold Pastel Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in pastel pink and clear crystal colorways.'],
     ['gold-ruby-amber-crystal-drop-earrings-trio', 'Gold Ruby And Amber Crystal Drop Earrings Trio', 'jewelry', 'earrings', 0, 'A set of three gold-tone drop earring pairs in black, amber and ruby crystal colorways.'],
-    ['gold-ruby-crystal-crescent-drop-earrings', 'Gold Ruby Crystal Crescent Drop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone drop earrings with a ruby-red crystal crescent and pavé charm.'],
   ].map(([id, name, category, sub, price, description, info]) => ({ id, name, category, sub, price, description, info })),
 };
 
