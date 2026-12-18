@@ -32,6 +32,21 @@
   const bagCount = () => Object.values(readBag()).reduce((a, b) => a + b, 0);
   function add(id) { const b = readBag(); b[id] = (b[id] || 0) + 1; writeBag(b); }
   function updateCount() { const el = $('#bag-count'); if (el) { const n = bagCount(); el.textContent = n; el.hidden = !n; } }
+  let toastTimer = null;
+  function showAddedToast(p) {
+    let el = $('#nc-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'nc-toast';
+      el.className = 'nc-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = `<span class="nc-toast-msg">${p ? esc(p.name) : 'Item'} added to your bag.</span><a class="btn btn-solid" href="/cart">View bag &amp; checkout</a><button class="nc-toast-x" aria-label="Dismiss">&times;</button>`;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 4800);
+  }
 
   /* ---------- product images ---------- */
   const TINTS = { cosmetics: ['#F0E2E4', '#E8D3D8'], perfumes: ['#EDE3E8', '#E2D2DB'], jewelry: ['#F1E8DC', '#E8DAC6'], gifts: ['#F2E4E2', '#EAD6D2'] };
@@ -428,6 +443,9 @@
       add(t.dataset.id);
       const n = $('#added'); if (n) n.textContent = 'Added to your bag.';
       t.textContent = 'Added'; setTimeout(() => (t.textContent = 'Add to bag'), 1200);
+      showAddedToast(products.find((x) => x.id === t.dataset.id));
+    } else if (t.classList.contains('nc-toast-x')) {
+      const el = $('#nc-toast'); if (el) el.classList.remove('show');
     } else if (t.dataset.inc || t.dataset.dec || t.dataset.rm) {
       const b = readBag(), id = t.dataset.inc || t.dataset.dec || t.dataset.rm;
       if (t.dataset.inc) b[id] = (b[id] || 0) + 1;
