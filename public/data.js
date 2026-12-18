@@ -238,6 +238,7 @@ window.NC = {
     ['gold-designed-chain-bracelets', 'Gold Designed Bracelets', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-hand-chain-bracelet-and-ring', 'Gold Hand Chain Bracelet And Ring', 'jewelry', 'bracelets', 3, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-crystal-swan-bangle', 'Gold Crystal Swan Bangle', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
+    ['gold-pave-bow-bangle', 'Gold Pave Bow Bangle', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-black-crystal-swan-bangle', 'Gold Black Crystal Swan Bangle', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-layered-crystal-bar-cuff-bangle', 'Gold Layered Crystal Bar Cuff Bangle', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
     ['gold-double-ball-cuff-bangle', 'Gold Double Ball Cuff Bangle', 'jewelry', 'bracelets', 0, 'Bangles and bracelets in gold and crystal finishes.'],
