@@ -147,7 +147,7 @@
           <h2>${esc(p.name)}</h2>
           ${price}
           ${detail(p)}
-          <div class="qv-actions">${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid btn-lux" href="/info/shopping-guide"><span class="lux-label">Enquire now ${ARROW}</span></a>`}<a class="qv-full" href="/product/${p.id}">View full page</a></div>
+          <div class="qv-actions">${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button><button class="btn btn-ghost buy-now" data-id="${p.id}">Checkout now</button>` : `<a class="btn btn-solid btn-lux" href="/info/shopping-guide"><span class="lux-label">Enquire now ${ARROW}</span></a>`}<a class="qv-full" href="/product/${p.id}">View full page</a></div>
         </div>
       </div>`;
     document.body.appendChild(el); document.body.classList.add('qv-open');
@@ -273,7 +273,7 @@
         ${p.brand || p.type ? `<p class="facet-links muted">${p.brand ? `By <a href="/brand/${p.brand}">${esc((brandBy(p.brand) || {}).name || '')}</a>` : ''}${p.brand && p.type ? ' · ' : ''}${p.type ? `<a href="/type/${p.type}">${esc((typeBy(p.type) || {}).name || '')}</a>` : ''}</p>` : ''}
         <p>${esc(p.description)}</p>
         ${p.info ? `<p class="size-chip">${esc(p.info.size)}</p>` : ''}
-        ${p.price > 0 ? `<button class="btn btn-solid add" data-id="${p.id}">Add to bag</button>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}
+        ${p.price > 0 ? `<div class="pdp-actions"><button class="btn btn-solid add" data-id="${p.id}">Add to bag</button><button class="btn btn-ghost buy-now" data-id="${p.id}">Checkout now</button></div>` : `<a class="btn btn-solid" href="/info/shopping-guide">Ask about this item</a>`}
         <p id="added" class="muted" role="status"></p>
         ${detail(p)}
       </div>
@@ -433,6 +433,12 @@
       add(t.dataset.id);
       const n = $('#added'); if (n) n.textContent = 'Added to your bag. Checkout is next to the bag icon above.';
       t.textContent = 'Added'; setTimeout(() => (t.textContent = 'Add to bag'), 1200);
+    } else if (t.classList.contains('buy-now')) {
+      add(t.dataset.id);
+      closeQuick();
+      history.pushState(null, '', '/cart?order=1');
+      $('#main').innerHTML = cart();
+      window.scrollTo(0, 0);
     } else if (t.dataset.inc || t.dataset.dec || t.dataset.rm) {
       const b = readBag(), id = t.dataset.inc || t.dataset.dec || t.dataset.rm;
       if (t.dataset.inc) b[id] = (b[id] || 0) + 1;

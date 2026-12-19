@@ -28,6 +28,7 @@ p{margin:0 0 1em}
 .btn-solid{background:var(--ink);color:#fff}
 .btn-solid:hover{background:var(--red);border-color:var(--red)}
 .btn-solid:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.pdp-actions{display:flex;gap:14px;flex-wrap:wrap;margin:1.4rem 0 .6rem}
 .btn-ghost{background:transparent;color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:#fff}
 .btn-block{width:100%;text-transform:uppercase;letter-spacing:.02em}
