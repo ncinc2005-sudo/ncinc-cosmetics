@@ -330,7 +330,6 @@ window.NC = {
     ['gold-dotted-disc-crystal-necklace', 'Gold Dotted Disc Crystal Necklace', 'jewelry', 'necklaces', 0, 'A delicate gold-tone necklace with dangling disc charms and clear crystal accents.'],
     ['oukeshi-vip-blue-mesh-watch', 'Oukeshi VIP Blue Mesh Watch', 'jewelry', 'watches', 0, 'A rose-gold-cased chronograph-style watch with a blue dial and matching blue mesh strap.'],
     ['xieg-silver-mesh-skeleton-watch', 'Silver Mesh Skeleton-Dial Watch', 'jewelry', 'watches', 0, 'A silver-tone chronograph-style watch with an openwork skeleton dial and mesh strap.'],
-    ['chaxigo-rose-gold-mesh-watch-sunburst', 'Chaxigo Rose Gold Mesh Watch', 'jewelry', 'watches', 0, 'A rose-gold mesh-strap watch with a black multi-dial chronograph-style face.'],
     ['chaxigo-rose-gold-daydate-mesh-watch', 'Chaxigo Rose Gold Day-Date Mesh Watch', 'jewelry', 'watches', 0, 'A rose-gold mesh-strap watch with a textured dial and day/date sub-dials.'],
     ['geneva-black-mesh-watch', 'Geneva-Style Black Mesh Watch', 'jewelry', 'watches', 0, 'A black-cased watch with a champagne sunburst dial, Roman numerals and a mesh strap.'],
     ['chaxigo-blue-mesh-watch', 'Chaxigo Blue Mesh Watch', 'jewelry', 'watches', 0, 'A rose-gold-cased watch with an openwork black dial and a blue mesh strap.'],
