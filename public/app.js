@@ -473,7 +473,7 @@
   });
 
   /* ---------- picture zoom: hover-zoom + full-screen lightbox ---------- */
-  const ZSEL = '.pdp-img img, .g-main img';
+  const ZSEL = '.pdp-img > img, .g-main img';
   document.addEventListener('mousemove', (e) => {
     const im = e.target.closest && e.target.closest(ZSEL);
     if (!im || !window.matchMedia('(hover:hover)').matches) return;
@@ -487,7 +487,7 @@
   function openLightbox(im) {
     closeLightbox(); lbFrom = document.activeElement;
     lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Zoomed picture');
-    lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close zoomed picture">&times;</button><div class="lb-scroll"><img class="lb-img" alt="' + esc(im.alt || '') + '" src="' + (im.currentSrc || im.src) + '"></div><p class="lb-hint">Tap or click to zoom &middot; drag to move</p>';
+    lb.innerHTML = '<button type="button" class="lb-back" aria-label="Back to images">&larr; Back to images</button><button type="button" class="lb-close" aria-label="Close zoomed picture">&times;</button><div class="lb-scroll"><img class="lb-img" alt="' + esc(im.alt || '') + '" src="' + (im.currentSrc || im.src) + '"></div><p class="lb-hint">Tap or click to zoom &middot; drag to move</p>';
     document.body.appendChild(lb); document.body.classList.add('lb-open');
     lb.querySelector('.lb-close').focus();
     const sc = lb.querySelector('.lb-scroll'), img = lb.querySelector('.lb-img');
@@ -504,7 +504,7 @@
       const z = sc.classList.toggle('zoomed');
       if (z) { sc.scrollLeft = fx * img.scrollWidth - sc.clientWidth / 2; sc.scrollTop = fy * img.scrollHeight - sc.clientHeight / 2; }
     });
-    lb.addEventListener('click', (ev) => { if (ev.target === lb || ev.target === sc || ev.target.closest('.lb-close')) { lb._cleanup(); closeLightbox(); } });
+    lb.addEventListener('click', (ev) => { if (ev.target === lb || ev.target === sc || ev.target.closest('.lb-close') || ev.target.closest('.lb-back')) { lb._cleanup(); closeLightbox(); } });
   }
   document.addEventListener('click', (e) => {
     const im = e.target.closest && e.target.closest(ZSEL);
@@ -513,6 +513,10 @@
   document.addEventListener('keydown', (e) => {
     if (!lb) return;
     if (e.key === 'Escape') { e.stopImmediatePropagation(); lb._cleanup(); closeLightbox(); }
-    else if (e.key === 'Tab') { e.preventDefault(); e.stopImmediatePropagation(); lb.querySelector('.lb-close').focus(); }
+    else if (e.key === 'Tab') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const back = lb.querySelector('.lb-back'), close = lb.querySelector('.lb-close');
+      (document.activeElement === close ? back : close).focus();
+    }
   }, true);
 })();

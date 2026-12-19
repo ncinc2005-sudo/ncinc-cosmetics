@@ -303,6 +303,8 @@ body.qv-open{overflow:hidden}
 .lb-scroll.zoomed{display:block}
 .lb-scroll.zoomed .lb-img{max-width:none;max-height:none;width:max(220%,1800px);cursor:zoom-out;margin:0}
 .lb-close{position:absolute;top:12px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #c9a24d;background:rgba(255,255,255,.95);font-size:1.8rem;line-height:1;cursor:pointer;color:#4a0f1a}
+.lb-back{position:absolute;top:16px;left:14px;z-index:2;border:1px solid #c9a24d;border-radius:99px;background:rgba(255,255,255,.95);padding:9px 16px;font-size:.82rem;font-weight:600;letter-spacing:.04em;cursor:pointer;color:#4a0f1a}
+.lb-back:hover,.lb-close:hover{background:#fff}
 .lb-hint{margin:0;padding:10px 12px 14px;text-align:center;color:#e8d3a0;font-size:.8rem;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.pdp-img img,.g-main img{transition:none}}
 .card .btn-lux{gap:10px;padding:1.05em .7em;letter-spacing:.09em;justify-content:center;white-space:nowrap}
