@@ -24,9 +24,74 @@ const INFO = {
   cookies: 'Cookie settings',
 };
 
+// Old product URLs that Google (or someone's bookmark) still has indexed, mapped to the
+// product's current id, so the link 301s to the live page instead of soft-404ing.
+const PRODUCT_REDIRECTS = {
+  'led-flameless-candle': 'led-flameless-candles-gift-box',
+};
+
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (u) => (u ? (/^https?:/.test(u) ? u : SITE + (u[0] === '/' ? '' : '/') + u) : SITE + '/images/logo.png');
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '.' : s; };
+const money = (n) => (Number(n) > 0 ? '$' + Number(n).toFixed(2) : 'Price on request');
+
+// Plain, crawlable HTML for the page's content, injected into the otherwise-empty server
+// response so a crawler that doesn't run JS (or hasn't rendered it yet) still sees real
+// text and links instead of a near-blank shell, which Google was flagging as a soft 404.
+// The client still replaces this with the full interactive UI once app.js runs.
+function ssrFor(pathname) {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  const crumbs = (items) => '<nav>' + items.map((it, i) => (i < items.length - 1 ? '<a href="' + esc(it[1]) + '">' + esc(it[0]) + '</a> / ' : esc(it[0]))).join('') + '</nav>';
+  const card = (pr) => {
+    const cat = NC.categories.find((x) => x.slug === pr.category);
+    return '<li><a href="/product/' + esc(pr.id) + '">' +
+      (pr.image ? '<img src="' + esc(abs(pr.image)) + '" alt="' + esc(pr.name) + '" loading="lazy">' : '') +
+      '<p>' + esc(pr.name) + '</p><p>' + money(pr.price) + '</p></a></li>';
+  };
+
+  if (p.startsWith('/product/')) {
+    const id = p.slice(9);
+    const prod = NC.products.find((x) => x.id === id);
+    if (!prod) return '';
+    const cat = NC.categories.find((x) => x.slug === prod.category);
+    const sub = cat && cat.subs.find((x) => x[0] === prod.sub);
+    const imgs = (prod.images && prod.images.length ? prod.images : [prod.image]).filter(Boolean);
+    return '<main>' + crumbs([['Home', '/'], ...(cat ? [[cat.name, '/category/' + cat.slug]] : []), ...(sub ? [[sub[1], '/category/' + cat.slug + '/' + sub[0]]] : []), [prod.name, p]]) +
+      '<h1>' + esc(prod.name) + '</h1>' +
+      imgs.map((im) => '<img src="' + esc(abs(im)) + '" alt="' + esc(prod.name) + '" loading="lazy">').join('') +
+      '<p>' + money(prod.price) + '</p>' +
+      '<p>' + esc(prod.description || (prod.info && prod.info.purpose) || '') + '</p>' +
+      '<p><a href="/product/' + esc(prod.id) + '">' + (prod.price > 0 ? 'Add to bag' : 'Enquire now') + '</a></p>' +
+      '</main>';
+  }
+
+  if (p.startsWith('/category/')) {
+    const [slug, subSlug] = p.slice(10).split('/');
+    const cat = NC.categories.find((x) => x.slug === slug);
+    if (!cat) return '';
+    const sub = subSlug && cat.subs.find((x) => x[0] === subSlug);
+    const items = NC.products.filter((x) => x.category === slug && (!subSlug || x.sub === subSlug));
+    return '<main>' + crumbs([['Home', '/'], ['Shop', '/shop'], ...(sub ? [[cat.name, '/category/' + cat.slug], [sub[1], p]] : [[cat.name, p]])]) +
+      '<h1>' + esc(sub ? sub[1] : cat.name) + '</h1><p>' + esc(cat.tagline || '') + '</p>' +
+      '<ul>' + items.slice(0, 120).map(card).join('') + '</ul></main>';
+  }
+
+  if (p.startsWith('/brand/') || p.startsWith('/type/')) {
+    const isBrand = p.startsWith('/brand/');
+    const list = isBrand ? NC.brands : NC.types;
+    const f = (list || []).find((x) => x.slug === p.split('/')[2]);
+    if (!f) return '';
+    const items = NC.products.filter((x) => x[isBrand ? 'brand' : 'type'] === f.slug);
+    return '<main>' + crumbs([['Home', '/'], ['Shop', '/shop'], [f.name, p]]) +
+      '<h1>' + esc(f.name) + '</h1><ul>' + items.slice(0, 120).map(card).join('') + '</ul></main>';
+  }
+
+  if (p === '/shop') {
+    return '<main><h1>Shop all</h1><ul>' + NC.products.slice(0, 120).map(card).join('') + '</ul></main>';
+  }
+
+  return '';
+}
 
 // Returns { title, desc, canonical, image, jsonLd, noindex } for a request path.
 function metaFor(pathname) {
@@ -184,11 +249,31 @@ http
       return send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
     }
 
+    // Any unexpected throw below used to leave the request hanging with no response at all
+    // (Node logs it via the process-level handler but never answers the socket), which looks
+    // like a 5xx/timeout to a crawler. Guarantee every request gets a real response instead.
+    try {
+      return handle(req, res, pathname);
+    } catch (e) {
+      console.error('request failed:', e.message);
+      if (!res.headersSent) send(res, 500, 'text/plain; charset=utf-8', 'Server error');
+    }
+  })
+  .listen(PORT, () => console.log('NC INC. storefront listening on ' + PORT));
+
+function handle(req, res, pathname) {
     if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname === '/api/order') {
       return orders.handle(req, res, pathname);
     }
     if (pathname === '/robots.txt') return send(res, 200, 'text/plain; charset=utf-8', ROBOTS);
-    if (pathname === '/sitemap.xml') return send(res, 200, 'application/xml; charset=utf-8', sitemapXml());
+    if (pathname === '/sitemap.xml') {
+      try {
+        return send(res, 200, 'application/xml; charset=utf-8', sitemapXml());
+      } catch (e) {
+        console.error('sitemap failed:', e.message);
+        return send(res, 500, 'text/plain; charset=utf-8', 'Server error');
+      }
+    }
 
     // Duplicate URLs: send raw page files and trailing-slash variants to the one clean address.
     const clean = pathname.replace(/\/+$/, '') || '/';
@@ -216,6 +301,10 @@ http
     }
     if (page === 'product.html') {
       const id = pathname.replace(/\/+$/, '').slice(9);
+      if (PRODUCT_REDIRECTS[id]) {
+        res.writeHead(301, { Location: '/product/' + PRODUCT_REDIRECTS[id], 'Cache-Control': 'public, max-age=3600' });
+        return res.end();
+      }
       if (!NC.products.some((x) => x.id === id)) {
         return fs.readFile(path.join(PUBLIC, '404.html'), (e, d) => send(res, 404, 'text/html; charset=utf-8', e ? 'Not found' : d));
       }
@@ -236,9 +325,12 @@ http
       if (page) {
         let html = data.toString('utf8');
         try { html = withMeta(html, metaFor(pathname)); } catch (e) { console.error('meta failed:', e.message); }
+        try {
+          const ssr = ssrFor(pathname);
+          if (ssr) html = html.replace('<script src="/data.js">', ssr + '\n<script src="/data.js">');
+        } catch (e) { console.error('ssr failed:', e.message); }
         return send(res, 200, 'text/html; charset=utf-8', html);
       }
       send(res, 200, TYPES[path.extname(file)] || 'application/octet-stream', data);
     });
-  })
-  .listen(PORT, () => console.log('NC INC. storefront listening on ' + PORT));
+}
