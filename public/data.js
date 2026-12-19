@@ -325,7 +325,6 @@ window.NC = {
     ['gold-rectangle-panel-leaf-link-bracelet', 'Gold Rectangle Panel Leaf Link Bracelet', 'jewelry', 'bracelets', 0, 'A gold-tone bracelet with textured rectangular frame panels and leaf-link connectors.'],
     ['gold-crystal-scalloped-hoop-earrings', 'Gold Crystal Scalloped Hoop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone scalloped hoop earrings fully lined with clear crystals.'],
     ['gold-crystal-greek-key-hoop-earrings', 'Gold Crystal Greek Key Hoop Earrings', 'jewelry', 'earrings', 0, 'Gold-tone hoop earrings with a crystal row and a Greek-key textured trim.'],
-    ['gold-paneled-crystal-pave-bangle', 'Gold Paneled Crystal Pavé Bangle', 'jewelry', 'bracelets', 0, 'A gold-tone hinged bangle with multiple open bar panels set with pavé crystal.'],
     ['gold-leaf-link-oval-bracelet', 'Gold Leaf Link Oval Bracelet', 'jewelry', 'bracelets', 0, 'A gold-tone bracelet of textured leaf links centered on a sparkling oval charm.'],
     ['silver-mesh-curved-bar-necklace-earring-bracelet-set', 'Silver Mesh Curved Bar Necklace, Earring And Bracelet Set', 'jewelry', 'jewelry-sets', 0, 'A matching silver-tone three-piece set with a polished curved bar on a fine mesh chain: necklace, bracelet and ball stud earrings.'],
     ['gold-dotted-disc-crystal-necklace', 'Gold Dotted Disc Crystal Necklace', 'jewelry', 'necklaces', 0, 'A delicate gold-tone necklace with dangling disc charms and clear crystal accents.'],
