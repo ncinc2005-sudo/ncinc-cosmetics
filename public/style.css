@@ -114,7 +114,7 @@ p{margin:0 0 1em}
 @keyframes rotatorShine{0%{left:-65%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:125%;opacity:0}}
 @media (prefers-reduced-motion: reduce){.card.rotator{transition:none}.card.rotator.is-shining::before{animation:none}}
 .card:hover{transform:translateY(-3px);box-shadow:0 1px 0 #fff inset,0 18px 34px -14px rgba(74,15,26,.55)}
-.card-img{position:relative;display:block;background:#2a0710;padding:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #c9a24d,0 0 0 4px #fff,0 0 0 5px rgba(201,162,77,.55)}
+.card-img{position:relative;display:block;background:#fff;padding:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #c9a24d,0 0 0 4px #fff,0 0 0 5px rgba(201,162,77,.55)}
 .card-img{margin:5px 5px 0}
 .card>.meta,.card>h3,.card>.blurb,.card>.size{padding-left:4px;padding-right:4px}
 .card-img img,.card-img svg{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .5s}
@@ -135,7 +135,7 @@ p{margin:0 0 1em}
 .chips.stack a{padding:.45em 1em;font-size:.9rem}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .tile{text-decoration:none}
-.tile-img{position:relative;background:var(--pink);overflow:hidden;aspect-ratio:1/1.05}
+.tile-img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1.05}
 .tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .tile:hover .tile-img img{transform:scale(1.03)}
 .tile-num{position:absolute;left:24px;top:20px;font-size:.85rem;font-weight:600;color:var(--ink)}
@@ -164,7 +164,7 @@ p{margin:0 0 1em}
 
 /* product page */
 .pdp{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-bottom:40px}
-.pdp-img{background:var(--panel);padding:8%}
+.pdp-img{background:#fff;padding:8%}
 .pdp-img img,.pdp-img svg{width:100%;aspect-ratio:1;object-fit:contain}
 .pdp-info{align-self:center;max-width:480px}
 .pdp-info h1{font-size:clamp(2.2rem,4vw,3.4rem)}
@@ -272,7 +272,7 @@ p{margin:0 0 1em}
 .tick{list-style:none;margin:.2rem 0 0;padding:0}
 .tick li{position:relative;padding-left:1.3rem;margin:.3rem 0;font-size:.93rem;line-height:1.45}
 .tick li::before{content:"";position:absolute;left:.15rem;top:.55em;width:.5rem;height:.5rem;background:#c9a24d;border-radius:50%}
-.g-main img{display:block;width:100%;height:auto;border-radius:2px;background:#2a0a12}
+.g-main img{display:block;width:100%;height:auto;border-radius:2px;background:#fff}
 .g-thumbs{display:flex;gap:.6rem;margin-top:.7rem}
 .g-thumb{padding:0;border:2px solid transparent;background:none;cursor:pointer;width:64px;height:64px;border-radius:2px;overflow:hidden;opacity:.7}
 .g-thumb.on,.g-thumb:hover{border-color:#c9a24d;opacity:1}
@@ -387,7 +387,7 @@ h1,h2{color:var(--wine-2)}
 .section:not(.tint) .chips a:hover{background:var(--wine-2);color:var(--gold-hi)}
 
 /* category tiles */
-.tile-img{background:var(--wine-1);border:1px solid rgba(201,164,92,.7);border-radius:4px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,164,92,.55),0 22px 40px -22px rgba(42,7,16,.8)}
+.tile-img{background:#fff;border:1px solid rgba(201,164,92,.7);border-radius:4px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,164,92,.55),0 22px 40px -22px rgba(42,7,16,.8)}
 .tile-num{color:var(--gold-hi);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .tile h3{color:var(--wine-2);margin-top:26px}
 .tile:hover h3{color:var(--gold-lo)}
@@ -416,7 +416,7 @@ h1,h2{color:var(--wine-2)}
 .empty{background:var(--ivory);border:1px solid rgba(201,164,92,.5)}
 
 /* product page */
-.pdp-img,.g-main{background:radial-gradient(120% 100% at 50% 0%,var(--wine-3),var(--wine-2) 55%,var(--wine-1));border:1px solid rgba(201,164,92,.7);box-shadow:0 30px 70px -30px rgba(42,7,16,.9),inset 0 0 60px rgba(201,164,92,.08)}
+.pdp-img,.g-main{background:#fff;border:1px solid rgba(201,164,92,.7);box-shadow:0 30px 70px -30px rgba(42,7,16,.9),inset 0 0 60px rgba(201,164,92,.08)}
 .pdp-info h1{color:var(--wine-2)}
 .price.big{background:linear-gradient(100deg,var(--gold-lo),var(--gold) 50%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--serif);font-size:2.2rem}
 .price.big .was,.price.big .save{-webkit-text-fill-color:initial}
